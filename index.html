@@ -660,246 +660,873 @@
   class="space-y-6"
 >
 
-  <!-- STEP 6 -->
-  <div class="wizard-step hidden space-y-4" data-step="6">
+ 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10152f">
+  <title>Gửi đến CHẠM YÊU THƯƠNG</title>
 
-    <h3 class="text-lg font-extrabold text-champagne">
-      Bước 6: Chia sẻ câu chuyện
-    </h3>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    <p class="text-sm text-slate-300">
-      Đây là nơi bạn có thể thoải mái chia sẻ những điều đang ở trong lòng.
-    </p>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
-    <div>
-      <label for="storyContent"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Nội dung chia sẻ *
-      </label>
+  <style>
+    :root {
+      --midnight: #10152f;
+      --panel: #1a2142;
+      --panel-light: #252d54;
+      --gold: #ffdb91;
+      --champagne: #ffe9bb;
+      --pink: #f5b9c9;
+      --muted: #b9c2dc;
+      --white: #fffaf0;
+      --border: rgba(255,255,255,.14);
+    }
 
-      <textarea
-        id="storyContent"
-        name="noi_dung_chia_se"
-        rows="5"
-        maxlength="5000"
-        required
-        placeholder="Viết ra điều bạn muốn chia sẻ..."
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-      ></textarea>
-    </div>
+    * {
+      box-sizing: border-box;
+    }
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 15% 10%, #3a3267 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 80%, #293b69 0%, transparent 38%),
+        linear-gradient(145deg, #10152f, #171b3e 55%, #25234b);
+      padding: 35px 16px;
+    }
 
-      <div>
-        <label for="desiredOutcome"
-          class="block text-xs font-bold text-slate-200 mb-1">
-          Điều mong muốn nhận được
-        </label>
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .5;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, white 90%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffdf9a 90%, transparent),
+        radial-gradient(2px 2px at 80% 70%, white 90%, transparent),
+        radial-gradient(2px 2px at 35% 85%, #ffdf9a 90%, transparent);
+      background-size: 230px 230px;
+    }
 
-        <input
-          id="desiredOutcome"
-          name="dieu_mong_muon_nhan"
-          type="text"
-          placeholder="Ví dụ: Được lắng nghe nhẹ nhàng"
-          class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-        />
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .brand-icon {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 8px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .brand h1 {
+      color: var(--champagne);
+      font-size: clamp(25px, 5vw, 36px);
+      margin: 0;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: rgba(26,33,66,.94);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: clamp(20px, 5vw, 36px);
+      box-shadow: 0 22px 65px rgba(0,0,0,.25);
+      backdrop-filter: blur(14px);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(255,255,255,.1);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #f3b8b9, #ffdb91);
+      transition: width .3s ease;
+    }
+
+    .wizard-step {
+      display: none;
+      animation: appear .3s ease;
+    }
+
+    .wizard-step.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--champagne);
+      font-size: 22px;
+      margin: 0 0 8px;
+      font-weight: 900;
+    }
+
+    .step-description {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #e7eaf6;
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: rgba(12,17,40,.7);
+      color: white;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255,219,145,.12);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #8e98b8;
+    }
+
+    select option {
+      background: #1a2142;
+      color: white;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      background: rgba(12,17,40,.45);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .choice:hover {
+      border-color: rgba(255,219,145,.6);
+      background: rgba(255,219,145,.07);
+    }
+
+    .choice input {
+      width: 17px;
+      height: 17px;
+      accent-color: #ffdb91;
+      margin: 3px 0 0;
+      flex-shrink: 0;
+    }
+
+    .choice span {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3f3fa;
+    }
+
+    .section-title {
+      color: var(--gold);
+      font-size: 15px;
+      font-weight: 900;
+      margin: 23px 0 15px;
+    }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 7px;
+      line-height: 1.5;
+    }
+
+    .navigation {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 13px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: .2s;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .btn-back {
+      background: rgba(255,255,255,.09);
+      color: white;
+      border: 1px solid var(--border);
+    }
+
+    .btn-next, .btn-submit {
+      background: linear-gradient(135deg, #ffdb91, #f5b9c9);
+      color: #342546;
+      flex: 1;
+    }
+
+    .status {
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    .success-icon {
+      font-size: 65px;
+      margin-bottom: 15px;
+    }
+
+    .success h2 {
+      font-size: 26px;
+    }
+
+    .success p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .privacy {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 22px;
+    }
+
+    /* Lịch ngày sinh */
+    .flatpickr-calendar {
+      background: #1a2142 !important;
+      border: 1px solid rgba(255,219,145,.35) !important;
+      box-shadow: 0 12px 35px rgba(0,0,0,.3) !important;
+    }
+
+    .flatpickr-calendar,
+    .flatpickr-calendar * {
+      color: white !important;
+    }
+
+    .flatpickr-day.selected {
+      background: #d9a95e !important;
+      border-color: #d9a95e !important;
+      color: #20203b !important;
+    }
+
+    .flatpickr-day:hover {
+      background: #41466b !important;
+    }
+
+    .flatpickr-months .flatpickr-month,
+    .flatpickr-weekdays {
+      background: #1a2142 !important;
+    }
+
+    .flatpickr-current-month select {
+      color: white !important;
+      background: #1a2142 !important;
+    }
+
+    @media(max-width: 560px) {
+      body { padding: 20px 12px; }
+      .grid { grid-template-columns: 1fr; }
+      .navigation { flex-direction: column-reverse; }
+      .navigation button { width: 100%; }
+      .card { border-radius: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+
+  <main class="container">
+
+    <header class="brand">
+      <span class="brand-icon">⭐</span>
+      <h1>CHẠM YÊU THƯƠNG</h1>
+      <p>Đôi khi, điều chúng ta cần chỉ là một người chịu lắng nghe.</p>
+    </header>
+
+    <section class="card">
+
+      <div id="formContent">
+
+        <div class="progress-top">
+          <span id="stepLabel">BƯỚC 1 / 6</span>
+          <span id="stepPercent">17%</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <form id="chamForm"
+          action="https://formspree.io/f/xkjbkjry"
+          method="POST">
+
+          <input type="hidden" name="_subject"
+            value="CHẠM YÊU THƯƠNG - Có yêu cầu đồng hành mới">
+
+          <!-- BƯỚC 1 -->
+          <div class="wizard-step active" data-step="1">
+            <h2>Điều gì đang ở trong lòng bạn?</h2>
+            <p class="step-description">
+              Bạn có thể chọn một hoặc nhiều chủ đề mà mình muốn chia sẻ.
+            </p>
+
+            <div class="choice-list">
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Học tập"><span>📚 Học tập và áp lực điểm số</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Gia đình"><span>🏡 Gia đình</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Bạn bè"><span>🌷 Bạn bè và các mối quan hệ</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Tình cảm"><span>💗 Tình cảm</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Cảm xúc"><span>☁️ Áp lực và cảm xúc</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Bản thân"><span>🪞 Tự tin và khám phá bản thân</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Tương lai"><span>🌟 Tương lai và định hướng</span></label>
+              <label class="choice"><input type="checkbox" name="chu_de[]" value="Khác"><span>💌 Một điều khác</span></label>
+            </div>
+          </div>
+
+          <!-- BƯỚC 2 -->
+          <div class="wizard-step" data-step="2">
+            <h2>Bạn mong muốn được đồng hành như thế nào?</h2>
+            <p class="step-description">
+              Không có lựa chọn nào là sai. Hãy chọn điều phù hợp với bạn.
+            </p>
+
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="hinh_thuc_ho_tro" value="Lắng nghe" required><span>💗 Mình muốn được lắng nghe</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ho_tro" value="Góc nhìn và lời khuyên"><span>🌷 Mình muốn có thêm góc nhìn và lời khuyên</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ho_tro" value="Tìm hướng giải quyết"><span>🧩 Mình muốn cùng tìm hướng giải quyết</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ho_tro" value="Hiểu bản thân"><span>🪞 Mình muốn hiểu bản thân hơn</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ho_tro" value="Chưa rõ"><span>☁️ Mình chưa biết, muốn được gợi mở</span></label>
+            </div>
+          </div>
+
+          <!-- BƯỚC 3 -->
+          <div class="wizard-step" data-step="3">
+            <h2>Chọn gói đồng hành</h2>
+            <p class="step-description">
+              Bạn có thể chọn hình thức phù hợp với nhu cầu của mình.
+            </p>
+
+            <div class="choice-list">
+              <label class="choice">
+                <input type="radio" name="goi_dong_hanh" value="CHẠM NHẸ - Miễn phí" required>
+                <span>
+                  🌼 CHẠM NHẸ - 0đ<br>
+                  <small>Chia sẻ và được lắng nghe theo hình thức miễn phí.</small>
+                </span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="goi_dong_hanh" value="CHẠM SÂU - 10.000đ">
+                <span>
+                  ✨ CHẠM SÂU - 10.000đ<br>
+                  <small>Một lịch hẹn đồng hành tối đa 2 giờ. Không tự động gia hạn.</small>
+                </span>
+              </label>
+            </div>
+
+            <p class="hint">
+              Lịch hẹn trả phí chỉ được xác nhận sau khi CHẠM liên hệ và thống nhất với bạn. Biểu mẫu này không thực hiện thanh toán.
+            </p>
+          </div>
+
+          <!-- BƯỚC 4 -->
+          <div class="wizard-step" data-step="4">
+            <h2>Bạn muốn kết nối theo cách nào?</h2>
+            <p class="step-description">
+              Hãy chọn hình thức khiến bạn cảm thấy thoải mái.
+            </p>
+
+            <div class="choice-list">
+              <label class="choice"><input type="radio" name="hinh_thuc_ket_noi" value="Nhắn tin online" required><span>💬 Nhắn tin trực tuyến</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ket_noi" value="Hẹn gặp trực tiếp"><span>🌷 Hẹn gặp trực tiếp</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ket_noi" value="Hoạt động nhóm"><span>🎨 Tham gia hoạt động nhóm</span></label>
+              <label class="choice"><input type="radio" name="hinh_thuc_ket_noi" value="Chỉ muốn chia sẻ"><span>💌 Chỉ muốn gửi lời chia sẻ</span></label>
+            </div>
+          </div>
+
+          <!-- BƯỚC 5 -->
+          <div class="wizard-step" data-step="5">
+            <h2>Thời gian mong muốn</h2>
+            <p class="step-description">
+              Nếu bạn muốn đặt lịch, hãy cho chúng mình biết thời gian phù hợp.
+            </p>
+
+            <div class="field">
+              <label for="appointmentDate">Ngày mong muốn</label>
+              <input id="appointmentDate" name="ngay_mong_muon"
+                type="date">
+            </div>
+
+            <div class="field">
+              <label for="appointmentTime">Giờ mong muốn</label>
+              <input id="appointmentTime" name="gio_mong_muon"
+                type="time">
+            </div>
+
+            <div class="field">
+              <label for="appointmentMode">Hình thức</label>
+              <select id="appointmentMode" name="hinh_thuc_lich_hen">
+                <option value="">Chọn hình thức</option>
+                <option value="Online">Online</option>
+                <option value="Trực tiếp">Trực tiếp</option>
+              </select>
+            </div>
+
+            <p class="hint">
+              Đây là thời gian bạn đề xuất, chưa phải lịch đã được xác nhận.
+            </p>
+          </div>
+
+          <!-- BƯỚC 6: CHIA SẺ + LIÊN HỆ -->
+          <div class="wizard-step" data-step="6">
+
+            <h2>Chia sẻ & thông tin liên hệ</h2>
+            <p class="step-description">
+              Cảm ơn bạn đã đi đến đây. Hãy để CHẠM biết thêm một chút về điều bạn đang cần nhé.
+            </p>
+
+            <div class="field">
+              <label for="storyContent">Nội dung chia sẻ *</label>
+              <textarea id="storyContent" name="noi_dung_chia_se"
+                rows="5" maxlength="5000" required
+                placeholder="Viết ra điều bạn muốn chia sẻ..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="desiredOutcome">Điều mong muốn nhận được</label>
+              <input id="desiredOutcome" name="dieu_mong_muon_nhan"
+                type="text"
+                placeholder="Ví dụ: Được lắng nghe nhẹ nhàng">
+            </div>
+
+            <div class="field">
+              <label for="companionStyle">Phong cách đồng hành mong muốn</label>
+              <select id="companionStyle" name="phong_cach_dong_hanh">
+                <option value="Dịu dàng">Dịu dàng</option>
+                <option value="Thẳng thắn">Thẳng thắn</option>
+                <option value="Tập trung giải pháp">Tập trung giải pháp</option>
+                <option value="Từ từ">Từ từ</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="storyNote">Ghi chú thêm</label>
+              <input id="storyNote" name="ghi_chu" type="text"
+                placeholder="Điều khác bạn muốn nhắn gửi...">
+            </div>
+
+            <hr class="divider">
+
+            <h3 class="section-title">✨ Thông tin liên hệ</h3>
+
+            <div class="grid">
+
+              <div class="field">
+                <label for="contactName">Tên hoặc biệt danh *</label>
+                <input id="contactName" name="ten" type="text"
+                  required placeholder="Bạn muốn chúng mình gọi là gì?">
+              </div>
+
+              <div class="field">
+                <label for="contactDob">Ngày tháng năm sinh</label>
+                <input id="contactDob" name="ngay_sinh"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="bday"
+                  placeholder="DD/MM/YYYY hoặc bấm chọn">
+                <p class="hint">Có thể nhập tay hoặc chọn trên lịch. Không bắt buộc.</p>
+              </div>
+
+              <div class="field">
+                <label for="contactMethod">Phương thức liên hệ *</label>
+                <select id="contactMethod" name="phuong_thuc_lien_he" required>
+                  <option value="">-- Chọn phương thức --</option>
+                  <option value="Zalo">Zalo</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Messenger">Messenger</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Email">Email</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="contactInfo">Thông tin liên hệ *</label>
+                <input id="contactInfo" name="thong_tin_lien_he"
+                  type="text" required
+                  placeholder="@username / Email">
+              </div>
+
+            </div>
+
+            <div class="field">
+              <label for="contactTime">Thời gian thuận tiện</label>
+              <input id="contactTime" name="thoi_gian_thuan_tien"
+                type="text" placeholder="Ví dụ: Buổi tối sau 19h">
+            </div>
+
+            <hr class="divider">
+
+            <label class="choice">
+              <input type="checkbox" id="consent" name="dong_y_xu_ly_du_lieu"
+                value="Đồng ý" required>
+              <span>
+                Mình đồng ý để CHẠM sử dụng thông tin trên nhằm tiếp nhận và phản hồi yêu cầu. Mình hiểu rằng hoạt động đồng hành là hỗ trợ lắng nghe, không thay thế tư vấn hoặc trị liệu chuyên môn.
+              </span>
+            </label>
+
+          </div>
+
+          <div class="navigation">
+            <button type="button" class="btn-back" id="backBtn" style="display:none">
+              ← Quay lại
+            </button>
+
+            <button type="button" class="btn-next" id="nextBtn">
+              Tiếp tục →
+            </button>
+
+            <button type="submit" class="btn-submit" id="submitBtn"
+              style="display:none">
+              GỬI PHONG THƯ ĐẾN CHẠM 💌
+            </button>
+          </div>
+
+          <div id="formStatus" class="status" role="status"
+            aria-live="polite"></div>
+
+        </form>
       </div>
 
-      <div>
-        <label for="companionStyle"
-          class="block text-xs font-bold text-slate-200 mb-1">
-          Phong cách đồng hành mong muốn
-        </label>
-
-        <select
-          id="companionStyle"
-          name="phong_cach_dong_hanh"
-          class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white"
-        >
-          <option value="Dịu dàng">Dịu dàng</option>
-          <option value="Thẳng thắn">Thẳng thắn</option>
-          <option value="Tập trung giải pháp">Tập trung giải pháp</option>
-          <option value="Từ từ">Từ từ</option>
-        </select>
+      <!-- MÀN HÌNH THÀNH CÔNG -->
+      <div class="success" id="successScreen">
+        <div class="success-icon">💌</div>
+        <h2>Phong thư của bạn đã đến với CHẠM!</h2>
+        <p>
+          Cảm ơn bạn đã tin tưởng và chia sẻ.<br>
+          Chúng mình sẽ xem xét yêu cầu và phản hồi theo thông tin bạn cung cấp nhé!
+        </p>
+        <p>🌷 Mong rằng bạn sẽ luôn tìm thấy những điều dịu dàng trên hành trình của mình.</p>
       </div>
 
-    </div>
-
-    <div>
-      <label for="storyNote"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Ghi chú thêm
-      </label>
-
-      <input
-        id="storyNote"
-        name="ghi_chu"
-        type="text"
-        placeholder="Tùy chọn..."
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-      />
-    </div>
-
-  </div>
-
-
-  <!-- STEP 7 -->
-  <div class="wizard-step hidden space-y-4" data-step="7">
-
-    <h3 class="text-lg font-extrabold text-champagne">
-      Bước 7: Thông tin liên hệ
-    </h3>
-
-    <p class="text-sm text-slate-300">
-      Hãy để lại một chút thông tin để CHẠM có thể phản hồi bạn nhé!
-    </p>
-
-    <!-- NAME -->
-    <div>
-      <label for="contactName"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Tên hoặc biệt danh *
-      </label>
-
-      <input
-        id="contactName"
-        name="ten"
-        type="text"
-        required
-        placeholder="Bạn muốn chúng mình gọi bạn là gì?"
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-      />
-    </div>
-
-
-    <!-- DATE OF BIRTH -->
-    <div>
-      <label for="contactDob"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Ngày tháng năm sinh
-      </label>
-
-      <input
-        id="contactDob"
-        name="ngay_sinh"
-        type="text"
-        placeholder="📅 Chọn ngày / tháng / năm"
-        autocomplete="bday"
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 cursor-pointer focus:outline-none focus:border-champagne"
-      />
-
-      <p class="text-xs text-slate-400 mt-1">
-        Bạn có thể chọn ngày trên lịch hoặc nhập trực tiếp.
+      <p class="privacy">
+        CHẠM YÊU THƯƠNG trân trọng câu chuyện của bạn.
+        Vui lòng không gửi mật khẩu hoặc thông tin cá nhân nhạy cảm.
+        Nếu bạn đang gặp nguy hiểm, hãy tìm sự hỗ trợ trực tiếp từ người lớn đáng tin cậy hoặc dịch vụ hỗ trợ phù hợp.
       </p>
-    </div>
 
+    </section>
+  </main>
 
-    <!-- CONTACT METHOD -->
-    <div>
-      <label for="contactMethod"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Phương thức liên hệ *
-      </label>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
 
-      <select
-        id="contactMethod"
-        name="phuong_thuc_lien_he"
-        required
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-champagne"
-      >
-        <option value="">-- Chọn phương thức liên hệ --</option>
-        <option value="Zalo">Zalo</option>
-        <option value="Instagram">Instagram</option>
-        <option value="Messenger">Messenger</option>
-        <option value="TikTok">TikTok</option>
-        <option value="Email">Email</option>
-      </select>
-    </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
 
+      const form = document.getElementById("chamForm");
+      const steps = Array.from(document.querySelectorAll(".wizard-step"));
+      const backBtn = document.getElementById("backBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const submitBtn = document.getElementById("submitBtn");
+      const progressFill = document.getElementById("progressFill");
+      const stepLabel = document.getElementById("stepLabel");
+      const stepPercent = document.getElementById("stepPercent");
+      const status = document.getElementById("formStatus");
 
-    <!-- CONTACT INFORMATION -->
-    <div>
-      <label for="contactInfo"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Thông tin liên hệ *
-      </label>
+      let currentStep = 0;
+      let isSubmitting = false;
 
-      <input
-        id="contactInfo"
-        name="thong_tin_lien_he"
-        type="text"
-        required
-        placeholder="@username / SĐT / Email"
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-      />
-    </div>
+      // LỊCH NGÀY SINH: CHỌN LỊCH + NHẬP TAY
+      const dobInput = document.getElementById("contactDob");
 
+      if (dobInput && typeof flatpickr !== "undefined") {
+        flatpickr(dobInput, {
+          locale: "vn",
+          dateFormat: "d/m/Y",
+          allowInput: true,
+          clickOpens: true,
+          disableMobile: true,
+          maxDate: "today",
+          monthSelectorType: "static"
+        });
+      }
 
-    <!-- CONTACT TIME -->
-    <div>
-      <label for="contactTime"
-        class="block text-xs font-bold text-slate-200 mb-1">
-        Thời gian thuận tiện
-      </label>
+      // HIỂN THỊ BƯỚC
+      function showStep(index) {
+        currentStep = index;
 
-      <input
-        id="contactTime"
-        name="thoi_gian_thuan_tien"
-        type="text"
-        placeholder="Ví dụ: Buổi tối sau 19h"
-        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
-      />
-    </div>
+        steps.forEach((step, i) => {
+          step.classList.toggle("active", i === index);
+        });
 
+        const number = index + 1;
+        const percent = Math.round(number / steps.length * 100);
 
-    <!-- PRIVACY NOTICE -->
-    <div class="rounded-xl border border-white/10 bg-white/5 p-4">
-      <p class="text-xs text-slate-300 leading-relaxed">
-        🔒 CHẠM chỉ sử dụng thông tin bạn cung cấp để tiếp nhận
-        và phản hồi yêu cầu. Vui lòng không cung cấp thông tin
-        nhạy cảm không cần thiết.
-      </p>
-    </div>
+        stepLabel.textContent = `BƯỚC ${number} / ${steps.length}`;
+        stepPercent.textContent = `${percent}%`;
+        progressFill.style.width = `${percent}%`;
 
-    <!-- CONSENT -->
-    <label class="flex items-start gap-3 text-xs text-slate-300">
-      <input
-        type="checkbox"
-        id="privacyConsent"
-        name="dong_y_xu_ly_thong_tin"
-        value="Đồng ý"
-        required
-        class="mt-1 accent-amber-300"
-      />
+        backBtn.style.display = index === 0 ? "none" : "block";
+        nextBtn.style.display = index === steps.length - 1 ? "none" : "block";
+        submitBtn.style.display = index === steps.length - 1 ? "block" : "none";
 
-      <span>
-        Mình đồng ý để CHẠM tiếp nhận và sử dụng thông tin
-        đã cung cấp nhằm xử lý yêu cầu đăng ký.
-      </span>
-    </label>
+        status.textContent = "";
 
+        document.querySelector(".card").scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
 
-    <!-- SUBMIT STATUS -->
-    <div
-      id="formStatus"
-      class="hidden rounded-xl p-4 text-sm text-center"
-      role="status"
-      aria-live="polite"
-    ></div>
+      // KIỂM TRA CÁC TRƯỜNG BẮT BUỘC TRONG BƯỚC HIỆN TẠI
+      function validateCurrentStep() {
+        const activeStep = steps[currentStep];
+        const requiredFields = activeStep.querySelectorAll("[required]");
 
+        for (const field of requiredFields) {
+          if (field.type === "radio") {
+            const group = activeStep.querySelectorAll(
+              `input[type="radio"][name="${field.name}"]`
+            );
 
-    <!-- SUBMIT BUTTON -->
-    <button
-      type="submit"
-      id="submitBtn"
-      class="w-full rounded-xl bg-champagne text-midnight font-extrabold py-3.5 px-6 hover:opacity-90 transition disabled:opacity-50"
-    >
-      GỬI ĐĂNG KÝ ĐẾN CHẠM 💌
-    </button>
+            const checked = Array.from(group).some(item => item.checked);
 
-  </div>
+            if (!checked) {
+              field.reportValidity();
+              return false;
+            }
+          } else if (!field.checkValidity()) {
+            field.reportValidity();
+            field.focus();
+            return false;
+          }
+        }
 
-</form>
+        return true;
+      }
+
+      nextBtn.addEventListener("click", function () {
+        if (!validateCurrentStep()) return;
+
+        if (currentStep < steps.length - 1) {
+          showStep(currentStep + 1);
+        }
+      });
+
+      backBtn.addEventListener("click", function () {
+        if (currentStep > 0) {
+          showStep(currentStep - 1);
+        }
+      });
+
+      // KIỂM TRA NGÀY SINH NHẬP TAY
+      function validateDob() {
+        const value = dobInput.value.trim();
+
+        if (!value) return true;
+
+        const match = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+        if (!match) {
+          alert("Bạn hãy nhập ngày sinh theo định dạng DD/MM/YYYY nhé.");
+          dobInput.focus();
+          return false;
+        }
+
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+
+        const date = new Date(year, month - 1, day);
+
+        const valid =
+          date.getFullYear() === year &&
+          date.getMonth() === month - 1 &&
+          date.getDate() === day &&
+          date <= new Date();
+
+        if (!valid) {
+          alert("Ngày sinh không hợp lệ. Bạn hãy kiểm tra lại nhé.");
+          dobInput.focus();
+          return false;
+        }
+
+        return true;
+      }
+
+      // GỬI FORMSPREE
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (isSubmitting) return;
+
+        if (!validateCurrentStep()) return;
+
+        if (!validateDob()) return;
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "ĐANG GỬI PHONG THƯ...";
+        status.style.color = "#ffdb91";
+        status.textContent = "CHẠM đang tiếp nhận thông tin của bạn...";
+
+        try {
+          const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+              "Accept": "application/json"
+            }
+          });
+
+          if (!response.ok) {
+            let errorMessage = "Không thể gửi biểu mẫu.";
+
+            try {
+              const data = await response.json();
+              if (data.errors && data.errors.length) {
+                errorMessage = data.errors.map(e => e.message).join(" ");
+              }
+            } catch (e) {}
+
+            throw new Error(errorMessage);
+          }
+
+          document.getElementById("formContent").style.display = "none";
+          document.getElementById("successScreen").style.display = "block";
+
+          document.querySelector(".card").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+        } catch (error) {
+          status.style.color = "#ffb9c7";
+          status.textContent =
+            "Gửi chưa thành công: " + error.message +
+            " Bạn hãy kiểm tra mạng và thử lại nhé.";
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = "GỬI PHONG THƯ ĐẾN CHẠM 💌";
+          isSubmitting = false;
+        }
+      });
+
+      showStep(0);
+    });
+  </script>
+
+</body>
+</html>
+
 
 
               <!-- Step 8: Review & Consent -->
