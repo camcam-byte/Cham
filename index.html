@@ -618,7 +618,7 @@
                     </div>
                   </label>
                   <label class="cursor-pointer rounded-2xl p-4 bg-white/5 border border-gold/45 hover:border-gold transition flex items-start gap-3">
-                    <input type="radio" name="goi_dich_vu" value="CHẠM SÂU – 10.000đ / tối đa 2 giờ" onchange="updateWizardUI()" class="mt-1 accent-amber-400" />
+                    <input type="radio" name="goi_dich_vu" value="CHẠM SÂU – 10.000đ / tối đa 1 giờ 30 phút" onchange="updateWizardUI()" class="mt-1 accent-amber-400" />
                     <div>
                       <p class="font-extrabold text-gold">CHẠM SÂU – 10.000đ</p>
                       <p class="text-xs text-slate-300 mt-1">Tối đa 1 giờ 30 phút· Chờ CHẠM xác nhận.</p>
@@ -2221,7 +2221,7 @@
       const s = document.getElementById('scheduleSlot');
       const paid = isChamSau();
       if (paid) {
-        notice.textContent = 'Bạn chọn GÓI CHẠM SÂU (10.000đ / tối đa 2 giờ). Hãy nhập ngày và khung giờ mong muốn; lịch hẹn chỉ được xác nhận sau khi CHẠM phản hồi.';
+        notice.textContent = 'Bạn chọn GÓI CHẠM SÂU (10.000đ / tối đa 1 giờ 30 phút). Hãy nhập ngày và khung giờ mong muốn; lịch hẹn chỉ được xác nhận sau khi CHẠM phản hồi.';
         d.disabled = false; s.disabled = false;
       } else {
         d.disabled = true; s.disabled = true;
