@@ -679,22 +679,24 @@
                 </div>
               </div>
 
-              <!-- Step 7: Contact -->
-              <div class="wizard-step hidden space-y-4" data-step="7">
-                <h3 class="text-lg font-extrabold text-champagne">Bước 7: Thông tin liên hệ</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="contactName" class="block text-xs font-bold text-slate-200 mb-1">Tên *</label>
-                    <input id="contactName" name="ten" type="text" placeholder="Tên hoặc biệt danh" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                  </div>
-                  <div>
-                    <label for="contactDob" class="block text-xs font-bold text-slate-200 mb-1">Ngày tháng năm sinh</label>
-                    <input id="contactDob" name="ngay_sinh" type="date" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                  </div>
-                  <div>
-                    <label for="contactMethod" class="block text-xs font-bold text-slate-200 mb-1">Phương thức liên hệ</label>
-                    <select id="contactMethod" name="phuong_thuc_lien_he" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white">
-                      <option value="Zalo">Zalo</option>
+<div>
+  <label for="contactDob"
+    class="block text-xs font-bold text-slate-200 mb-1">
+    Ngày tháng năm sinh
+  </label>
+
+  <input
+    id="contactDob"
+    name="ngay_sinh"
+    type="date"
+    lang="vi"
+    placeholder="Chọn ngày / tháng / năm"
+    class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white cursor-pointer"
+  />
+  <p class="text-xs text-slate-400 mt-1">
+    Chạm vào ô để mở lịch và chọn ngày sinh của bạn.
+  </p>
+</div>
                       <option value="Instagram">Instagram</option>
                       <option value="Messenger">Messenger</option>
                       <option value="TikTok">TikTok</option>
