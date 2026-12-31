@@ -651,68 +651,256 @@
                 </div>
               </div>
 
-              <!-- Step 6: Story & style -->
-              <div class="wizard-step hidden space-y-4" data-step="6">
-                <h3 class="text-lg font-extrabold text-champagne">Bước 6: Chia sẻ câu chuyện</h3>
-                <div>
-                  <label for="storyContent" class="block text-xs font-bold text-slate-200 mb-1">Nội dung chia sẻ *</label>
-                  <textarea id="storyContent" name="noi_dung_chia_se" rows="4" maxlength="5000" placeholder="Viết ra điều bạn muốn chia sẻ..." class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white"></textarea>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="desiredOutcome" class="block text-xs font-bold text-slate-200 mb-1">Điều mong muốn nhận được</label>
-                    <input id="desiredOutcome" name="dieu_mong_muon_nhan" type="text" placeholder="Ví dụ: Được lắng nghe nhẹ nhàng" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                  </div>
-                  <div>
-                    <label for="companionStyle" class="block text-xs font-bold text-slate-200 mb-1">Phong cách đồng hành mong muốn</label>
-                    <select id="companionStyle" name="phong_cach_dong_hanh" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white">
-                      <option value="Dịu dàng">Dịu dàng</option>
-                      <option value="Thẳng thắn">Thẳng thắn</option>
-                      <option value="Tập trung giải pháp">Tập trung giải pháp</option>
-                      <option value="Từ từ">Từ từ</option>
-                    </select>
-                  </div>
-                </div>
-                <div>
-                  <label for="storyNote" class="block text-xs font-bold text-slate-200 mb-1">Ghi chú thêm</label>
-                  <input id="storyNote" name="ghi_chu" type="text" placeholder="Tùy chọn..." class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                </div>
-              </div>
 
-<div>
-  <label for="contactDob"
-    class="block text-xs font-bold text-slate-200 mb-1">
-    Ngày tháng năm sinh
-  </label>
+<!-- FORM CHẠM YÊU THƯƠNG -->
+<form
+  id="chamForm"
+  action="https://formspree.io/f/xkjbkjry"
+  method="POST"
+  class="space-y-6"
+>
 
-  <input
-    id="contactDob"
-    name="ngay_sinh"
-    type="date"
-    lang="vi"
-    placeholder="Chọn ngày / tháng / năm"
-    class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white cursor-pointer"
-  />
-  <p class="text-xs text-slate-400 mt-1">
-    Chạm vào ô để mở lịch và chọn ngày sinh của bạn.
-  </p>
-</div>
-                      <option value="Instagram">Instagram</option>
-                      <option value="Messenger">Messenger</option>
-                      <option value="TikTok">TikTok</option>
-                      <option value="Email">Email</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="contactInfo" class="block text-xs font-bold text-slate-200 mb-1">Thông tin liên hệ *</label>
-                    <input id="contactInfo" name="thong_tin_lien_he" type="text" placeholder="@username / SĐT / Email" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                  </div>
-                </div>
-                <div>
-                  <label for="contactTime" class="block text-xs font-bold text-slate-200 mb-1">Thời gian thuận tiện</label>
-                  <input id="contactTime" name="thoi_gian_thuan_tien" type="text" placeholder="Ví dụ: Buổi tối sau 19h" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
-                </div>
-              </div>
+  <!-- STEP 6 -->
+  <div class="wizard-step hidden space-y-4" data-step="6">
+
+    <h3 class="text-lg font-extrabold text-champagne">
+      Bước 6: Chia sẻ câu chuyện
+    </h3>
+
+    <p class="text-sm text-slate-300">
+      Đây là nơi bạn có thể thoải mái chia sẻ những điều đang ở trong lòng.
+    </p>
+
+    <div>
+      <label for="storyContent"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Nội dung chia sẻ *
+      </label>
+
+      <textarea
+        id="storyContent"
+        name="noi_dung_chia_se"
+        rows="5"
+        maxlength="5000"
+        required
+        placeholder="Viết ra điều bạn muốn chia sẻ..."
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+      ></textarea>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+      <div>
+        <label for="desiredOutcome"
+          class="block text-xs font-bold text-slate-200 mb-1">
+          Điều mong muốn nhận được
+        </label>
+
+        <input
+          id="desiredOutcome"
+          name="dieu_mong_muon_nhan"
+          type="text"
+          placeholder="Ví dụ: Được lắng nghe nhẹ nhàng"
+          class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+        />
+      </div>
+
+      <div>
+        <label for="companionStyle"
+          class="block text-xs font-bold text-slate-200 mb-1">
+          Phong cách đồng hành mong muốn
+        </label>
+
+        <select
+          id="companionStyle"
+          name="phong_cach_dong_hanh"
+          class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white"
+        >
+          <option value="Dịu dàng">Dịu dàng</option>
+          <option value="Thẳng thắn">Thẳng thắn</option>
+          <option value="Tập trung giải pháp">Tập trung giải pháp</option>
+          <option value="Từ từ">Từ từ</option>
+        </select>
+      </div>
+
+    </div>
+
+    <div>
+      <label for="storyNote"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Ghi chú thêm
+      </label>
+
+      <input
+        id="storyNote"
+        name="ghi_chu"
+        type="text"
+        placeholder="Tùy chọn..."
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+      />
+    </div>
+
+  </div>
+
+
+  <!-- STEP 7 -->
+  <div class="wizard-step hidden space-y-4" data-step="7">
+
+    <h3 class="text-lg font-extrabold text-champagne">
+      Bước 7: Thông tin liên hệ
+    </h3>
+
+    <p class="text-sm text-slate-300">
+      Hãy để lại một chút thông tin để CHẠM có thể phản hồi bạn nhé!
+    </p>
+
+    <!-- NAME -->
+    <div>
+      <label for="contactName"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Tên hoặc biệt danh *
+      </label>
+
+      <input
+        id="contactName"
+        name="ten"
+        type="text"
+        required
+        placeholder="Bạn muốn chúng mình gọi bạn là gì?"
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+      />
+    </div>
+
+
+    <!-- DATE OF BIRTH -->
+    <div>
+      <label for="contactDob"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Ngày tháng năm sinh
+      </label>
+
+      <input
+        id="contactDob"
+        name="ngay_sinh"
+        type="text"
+        placeholder="📅 Chọn ngày / tháng / năm"
+        autocomplete="bday"
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 cursor-pointer focus:outline-none focus:border-champagne"
+      />
+
+      <p class="text-xs text-slate-400 mt-1">
+        Bạn có thể chọn ngày trên lịch hoặc nhập trực tiếp.
+      </p>
+    </div>
+
+
+    <!-- CONTACT METHOD -->
+    <div>
+      <label for="contactMethod"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Phương thức liên hệ *
+      </label>
+
+      <select
+        id="contactMethod"
+        name="phuong_thuc_lien_he"
+        required
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-champagne"
+      >
+        <option value="">-- Chọn phương thức liên hệ --</option>
+        <option value="Zalo">Zalo</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Messenger">Messenger</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Email">Email</option>
+      </select>
+    </div>
+
+
+    <!-- CONTACT INFORMATION -->
+    <div>
+      <label for="contactInfo"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Thông tin liên hệ *
+      </label>
+
+      <input
+        id="contactInfo"
+        name="thong_tin_lien_he"
+        type="text"
+        required
+        placeholder="@username / SĐT / Email"
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+      />
+    </div>
+
+
+    <!-- CONTACT TIME -->
+    <div>
+      <label for="contactTime"
+        class="block text-xs font-bold text-slate-200 mb-1">
+        Thời gian thuận tiện
+      </label>
+
+      <input
+        id="contactTime"
+        name="thoi_gian_thuan_tien"
+        type="text"
+        placeholder="Ví dụ: Buổi tối sau 19h"
+        class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-champagne"
+      />
+    </div>
+
+
+    <!-- PRIVACY NOTICE -->
+    <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+      <p class="text-xs text-slate-300 leading-relaxed">
+        🔒 CHẠM chỉ sử dụng thông tin bạn cung cấp để tiếp nhận
+        và phản hồi yêu cầu. Vui lòng không cung cấp thông tin
+        nhạy cảm không cần thiết.
+      </p>
+    </div>
+
+    <!-- CONSENT -->
+    <label class="flex items-start gap-3 text-xs text-slate-300">
+      <input
+        type="checkbox"
+        id="privacyConsent"
+        name="dong_y_xu_ly_thong_tin"
+        value="Đồng ý"
+        required
+        class="mt-1 accent-amber-300"
+      />
+
+      <span>
+        Mình đồng ý để CHẠM tiếp nhận và sử dụng thông tin
+        đã cung cấp nhằm xử lý yêu cầu đăng ký.
+      </span>
+    </label>
+
+
+    <!-- SUBMIT STATUS -->
+    <div
+      id="formStatus"
+      class="hidden rounded-xl p-4 text-sm text-center"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+
+    <!-- SUBMIT BUTTON -->
+    <button
+      type="submit"
+      id="submitBtn"
+      class="w-full rounded-xl bg-champagne text-midnight font-extrabold py-3.5 px-6 hover:opacity-90 transition disabled:opacity-50"
+    >
+      GỬI ĐĂNG KÝ ĐẾN CHẠM 💌
+    </button>
+
+  </div>
+
+</form>
+
 
               <!-- Step 8: Review & Consent -->
               <div class="wizard-step hidden space-y-4" data-step="8">
