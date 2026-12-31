@@ -579,7 +579,7 @@
             <!-- Stepper -->
             <div class="flex items-center justify-between gap-1 mb-6 overflow-x-auto pb-2" id="wizardStepsBar"></div>
 
-            <form id="letterForm" action="https://formspree.io/f/xkjbkjry" method="POST" novalidate>
+            <form id="letterForm" action="https://formspree.io/f/xvkryqrz" method="POST" novalidate>
               <!-- Honeypot -->
               <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
 
@@ -717,7 +717,7 @@
                 <div id="letterSummary" class="rounded-2xl bg-midnight/75 border border-white/15 p-4 text-xs sm:text-sm text-slate-200 space-y-1.5"></div>
                 <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer">
                   <input id="consentCheck" name="dong_y_xu_ly_du_lieu" value="Đồng ý" type="checkbox" class="mt-1 accent-amber-400" />
-                  <span>Tôi đồng ý để CHẠM YÊU THƯƠNG xử lý thông tin này qua Formspree nhằm phản hồi yêu cầu đồng hành. Tôi hiểu rằng nội dung không được lưu vào localStorage riêng tư và dịch vụ là hỗ trợ đồng đẳng.</span>
+                  <span>Tôi đồng ý để CHẠM YÊU THƯƠNG xử lý thông tin nhằm phản hồi yêu cầu đồng hành. Tôi hiểu rằng nội dung không được lưu vào localStorage riêng tư và dịch vụ là hỗ trợ đồng đẳng.</span>
                 </label>
               </div>
 
@@ -949,7 +949,7 @@
               <span class="px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-sm font-extrabold">4.000đ / sản phẩm</span>
             </div>
 
-            <form id="customDesignForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form id="customDesignForm" action="https://formspree.io/f/xvkryqrz" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input type="hidden" name="loai_bieu_mau" value="Dat_thiet_ke_theo_yeu_cau_4000d" />
               <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
               <input name="ten_hoac_biet_danh" required placeholder="Tên hoặc biệt danh *" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
@@ -994,7 +994,7 @@
               </div>
             </div>
 
-            <form id="workshopForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <form id="workshopForm" action="https://formspree.io/f/xvkryqrz" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input type="hidden" name="loai_bieu_mau" value="Dang_ky_workshop" />
               <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
               <select name="workshop" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white">
@@ -1109,7 +1109,7 @@
           <!-- Collaborator Registration Form -->
           <div class="glass-panel rounded-3xl p-6 sm:p-7 border-emeraldglow/30">
             <h3 class="font-serif text-xl font-bold text-champagne mb-2">Đăng ký cộng tác viên cùng CHẠM</h3>
-            <form id="collabForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <form id="collabForm" action="https://formspree.io/f/xvkryqrz" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input type="hidden" name="loai_bieu_mau" value="Dang_ky_cong_tac_vien" />
               <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
               <input name="ho_ten" required placeholder="Họ và tên *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
@@ -2362,7 +2362,7 @@
           throw new Error(details || result?.error || `Máy chủ phản hồi mã ${res.status}.`);
         }
 
-        showLetterStatus('ok', 'Phong thư của bạn đã được Formspree tiếp nhận!\nCảm ơn bạn đã tin tưởng và chia sẻ. CHẠM sẽ xem xét yêu cầu và phản hồi qua kênh liên hệ bạn đã cung cấp nhé!');
+        showLetterStatus('ok', 'Phong thư của bạn đã được CHẠM tiếp nhận!\nCảm ơn bạn đã tin tưởng và chia sẻ. CHẠM sẽ xem xét yêu cầu và phản hồi qua kênh liên hệ bạn đã cung cấp nhé!');
         e.target.reset();
         currentStep = 1;
         updateWizardUI();
