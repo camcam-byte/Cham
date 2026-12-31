@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHẠM YÊU THƯƠNG – The Journey of Light</title>
+  <meta name="description" content="Đôi khi, điều chúng ta cần chỉ là một người chịu lắng nghe. Dự án CHẠM YÊU THƯƠNG – Trường THPT Hùng Vương – D'Ran, Lâm Đồng." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Rounded, friendly Vietnamese typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#050a18',
+            sapphire: '#0b1b3a',
+            electric: '#38bdf8',
+            royal: '#2e1065',
+            violetglow: '#7c3aed',
+            magenta: '#c026d3',
+            gold: '#fbbf24',
+            champagne: '#fde68a',
+            emeraldglow: '#10b981',
+            sunset: '#f97316',
+          },
+          fontFamily: {
+            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-midnight: #050a18;
+      --bg-sapphire: #0b1b3a;
+      --accent-gold: #fbbf24;
+      --accent-champagne: #fde68a;
+      --accent-electric: #38bdf8;
+      --accent-magenta: #c026d3;
+      --accent-emerald: #10b981;
+      --accent-sunset: #f97316;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background:
+        radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 84% 18%, rgba(192, 38, 211, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
+        linear-gradient(180deg, #050a18 0%, #0b1b3a 48%, #050a18 100%);
+      color: #f8fafc;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Reduced effects mode */
+    body.reduced-effects .anim-float,
+    body.reduced-effects .anim-spin-slow,
+    body.reduced-effects .anim-pulse {
+      animation: none !important;
+    }
+    body.reduced-effects .glass-panel,
+    body.reduced-effects .glass-nav {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(11, 27, 58, 0.92) !important;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #050a18; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #7c3aed, #38bdf8, #fbbf24);
+      border-radius: 999px;
+    }
+
+    .glass-panel {
+      background: rgba(11, 27, 58, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(253, 230, 138, 0.18);
+      box-shadow: 0 22px 54px rgba(5, 10, 24, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(5, 10, 24, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
+    }
+
+    .glow-gold {
+      text-shadow: 0 0 18px rgba(251, 191, 36, 0.65), 0 0 42px rgba(192, 38, 211, 0.35);
+    }
+
+    .btn-magic {
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 48%, #c026d3 100%);
+      background-size: 200% 200%;
+      color: #050a18;
+      font-weight: 800;
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.42), 0 0 48px rgba(192, 38, 211, 0.24);
+      transition: all 0.3s ease;
+    }
+    .btn-magic:hover:not(:disabled) {
+      background-position: 100% 50%;
+      transform: translateY(-2px);
+      box-shadow: 0 0 34px rgba(251, 191, 36, 0.7), 0 0 60px rgba(56, 189, 248, 0.35);
+    }
+    .btn-magic:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-glass {
+      background: rgba(11, 27, 58, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f2fe;
+      transition: all 0.25s ease;
+    }
+    .btn-glass:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(251, 191, 36, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.6);
+      box-shadow: 0 24px 52px rgba(5, 10, 24, 0.78), 0 0 28px rgba(124, 58, 237, 0.32);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.reduced-effects .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+
+    .anim-float { animation: floatSlow 5s ease-in-out infinite; }
+    .anim-spin-slow { animation: spinSlow 28s linear infinite; }
+    .anim-pulse { animation: pulseSoft 3s ease-in-out infinite; }
+
+    /* 3D Book flip accent */
+    .book-card:hover .book-spine {
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.55);
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #cinematicOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #050a18;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+    #cinematicOverlay.hidden-cinematic {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="selection:bg-gold/30 selection:text-champagne">
+
+  <!-- Ambient Starfield & Floating Petals Canvas -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- PHẦN I: INTRO CINEMATIC (30 HOẠT CẢNH ANIME 3D FANTASY)            -->
+  <!-- ===================================================================== -->
+  <section id="cinematicOverlay" aria-label="Intro Cinematic 30 Hoạt Cảnh">
+    <!-- Top Bar -->
+    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 bg-gradient-to-b from-midnight/95 to-transparent">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold via-sunset to-magenta flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.65)]">
+          <svg class="w-5 h-5 text-midnight" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.5 6.1 20l1.6-6.6-5.2-4.5 6.8-.6L12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-extrabold tracking-wider text-champagne uppercase">Chạm Yêu Thương</p>
+          <p id="cinemaActLabel" class="text-[11px] text-electric">Hồi I · Dòng sông của những điều chưa nói</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="cinemaAudioBtn" type="button" onclick="toggleAudio()" class="btn-glass px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <span class="audio-icon">🔇</span>
+          <span class="audio-label hidden sm:inline">Âm thanh: Tắt</span>
+        </button>
+        <button id="cinemaReduceBtn" type="button" onclick="toggleReducedEffects()" class="btn-glass px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer" title="Giảm hiệu ứng cho thiết bị yếu">
+          ⚡ Hiệu ứng: Đầy đủ
+        </button>
+        <button type="button" onclick="skipCinematic()" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-champagne border border-champagne/35 transition cursor-pointer">
+          Bỏ qua intro →
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 30-Scene Canvas -->
+    <div class="relative flex-1 w-full overflow-hidden">
+      <canvas id="cinematicCanvas" class="block w-full h-full"></canvas>
+
+      <!-- Storyboard Caption Card -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-7 flex flex-col items-center justify-end px-4 sm:px-8 text-center">
+        <div class="max-w-3xl glass-panel rounded-3xl px-5 py-4 sm:px-8 sm:py-5 border border-gold/30">
+          <p id="cinemaSceneBadge" class="text-[11px] uppercase tracking-[0.22em] text-gold font-extrabold mb-1">Hoạt cảnh 1 / 30</p>
+          <h2 id="cinemaSceneTitle" class="font-serif text-xl sm:text-3xl font-bold text-champagne glow-gold mb-1.5">Dòng Sông Của Những Điều Chưa Nói</h2>
+          <p id="cinemaSceneSubtitle" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+
+          <div id="cinemaFinalCTA" class="hidden pointer-events-auto mt-5 flex justify-center">
+            <button type="button" onclick="skipCinematic()" class="btn-magic px-7 py-3.5 rounded-full text-sm sm:text-base cursor-pointer">
+              BẮT ĐẦU HÀNH TRÌNH CÙNG CHẠM YÊU THƯƠNG →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="relative z-20 px-4 py-3 sm:px-6 bg-midnight/95 border-t border-white/10">
+      <div class="max-w-5xl mx-auto mb-2.5 flex items-center gap-3">
+        <span id="cinemaCurrentNum" class="text-xs font-mono text-gold w-12">01/30</span>
+        <input id="cinemaScrubber" type="range" min="1" max="30" value="1" class="w-full accent-amber-400 cursor-pointer h-1.5 rounded-lg bg-slate-700" aria-label="Thanh tua 30 hoạt cảnh" />
+        <span class="text-xs font-mono text-slate-400">30</span>
+      </div>
+
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="goToScene(0)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi I</button>
+          <button type="button" onclick="goToScene(8)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi II</button>
+          <button type="button" onclick="goToScene(16)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi III</button>
+          <button type="button" onclick="goToScene(24)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi IV</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="prevScene()" class="btn-glass px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">← Trước</button>
+          <button id="cinemaPlayBtn" type="button" onclick="togglePlayPause()" class="btn-magic px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer">⏸ Tạm dừng</button>
+          <button type="button" onclick="nextScene()" class="btn-glass px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">Tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PHẦN II: TRANG CHỦ & CÁC KHU VỰC TƯƠNG TÁC                            -->
+  <!-- ===================================================================== -->
+  <div id="mainWebsite" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 glass-nav">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <a href="#trang-chu" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold via-sunset to-magenta flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.5)]">
+            <svg class="w-5 h-5 text-midnight" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.5 6.1 20l1.6-6.6-5.2-4.5 6.8-.6L12 2z"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-extrabold tracking-wider text-champagne">CHẠM YÊU THƯƠNG</span>
+            <span class="block text-[10px] tracking-[0.18em] text-electric uppercase">THPT Hùng Vương – D'Ran</span>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-4 text-xs font-bold text-slate-200">
+          <a href="#gioi-thieu" class="hover:text-gold transition">Giới thiệu</a>
+          <a href="#dich-vu" class="hover:text-gold transition">Dịch vụ</a>
+          <a href="#tro-chuyen" class="hover:text-gold transition">Trò chuyện</a>
+          <a href="#hieu-minh" class="hover:text-gold transition">Góc hiểu mình</a>
+          <a href="#tiem-yeu-thuong" class="hover:text-gold transition">Tiệm yêu thương</a>
+          <a href="#su-kien" class="hover:text-gold transition">Talkshow</a>
+          <a href="#doi-ngu" class="hover:text-gold transition">Đội ngũ</a>
+          <a href="#gui-gam" class="px-3 py-1.5 rounded-full bg-gold/20 border border-gold/45 text-champagne hover:bg-gold/30 transition">Gửi đến CHẠM</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleAudio()" class="btn-glass px-2.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 cursor-pointer" title="Bật/Tắt âm thanh nền">
+            <span class="audio-icon">🔇</span>
+            <span class="audio-label hidden sm:inline">Âm thanh</span>
+          </button>
+          <button type="button" onclick="replayCinematic()" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-royal/80 hover:bg-violetglow text-champagne border border-violetglow/50 cursor-pointer">
+            ▶ Intro
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" class="xl:hidden btn-glass p-2 rounded-xl cursor-pointer" aria-label="Mở menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu (pushes flow naturally, never covers content) -->
+      <div id="mobileMenu" class="hidden xl:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-midnight/95 space-y-1.5 text-sm font-semibold">
+        <a href="#trang-chu" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Trang chủ</a>
+        <a href="#gioi-thieu" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Giới thiệu về CHẠM</a>
+        <a href="#dich-vu" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Dịch vụ lắng nghe &amp; đồng hành</a>
+        <a href="#tro-chuyen" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Gặp gỡ &amp; Trò chuyện</a>
+        <a href="#hieu-minh" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Góc hiểu mình</a>
+        <a href="#tiem-yeu-thuong" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Tiệm yêu thương</a>
+        <a href="#gap-nhau" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Gặp nhau tại CHẠM</a>
+        <a href="#cau-chuyen" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Góc những điều chưa kể</a>
+        <a href="#su-kien" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Talkshow &amp; Sự kiện</a>
+        <a href="#doi-ngu" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Đội ngũ người đồng hành</a>
+        <a href="#gui-gam" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl bg-gold/15 text-champagne">Gửi đến CHẠM (8 bước)</a>
+        <a href="#quyen-rieng-tu" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10">Quyền riêng tư &amp; An toàn</a>
+        <button type="button" onclick="closeMobileMenu(); replayCinematic();" class="w-full text-left py-2 px-3 rounded-xl bg-royal/70 text-champagne cursor-pointer">▶ Xem lại 30 Hoạt cảnh Intro</button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO SECTION -->
+      <section id="trang-chu" class="relative pt-14 pb-20 sm:pt-22 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div class="pointer-events-none absolute -top-20 left-1/4 w-80 h-80 rounded-full bg-violetglow/25 blur-[110px]"></div>
+        <div class="pointer-events-none absolute top-24 right-8 w-80 h-80 rounded-full bg-electric/20 blur-[110px]"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+          <!-- Animated Character Showcase Row -->
+          <div class="flex items-center justify-center gap-4 sm:gap-8 mb-8">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl glass-panel border-electric/35 flex items-center justify-center anim-float">
+              <canvas id="heroBoyCanvas" width="96" height="96"></canvas>
+            </div>
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full glass-panel border-gold/50 flex items-center justify-center shadow-[0_0_40px_rgba(251,191,36,0.38)] anim-float">
+              <canvas id="heroStarCanvas" width="112" height="112"></canvas>
+            </div>
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl glass-panel border-magenta/35 flex items-center justify-center anim-float">
+              <canvas id="heroGirlCanvas" width="96" height="96"></canvas>
+            </div>
+          </div>
+
+          <div class="text-center max-w-4xl mx-auto">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-gold font-extrabold mb-3">CHẠM YÊU THƯƠNG · THE JOURNEY OF LIGHT</p>
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-pink-300 glow-gold leading-tight mb-5">
+              “Đôi khi, điều chúng ta cần chỉ là một người chịu lắng nghe.”
+            </h1>
+            <p class="text-base sm:text-xl text-slate-200 leading-relaxed mb-9">
+              CHẠM YÊU THƯƠNG là nơi bạn có thể chia sẻ, khám phá bản thân, kết nối và tìm thấy những điều tích cực trong hành trình trưởng thành.
+            </p>
+
+            <!-- 4 Required Hero Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 max-w-5xl mx-auto">
+              <a href="#gui-gam" class="btn-magic px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center text-center">
+                MÌNH MUỐN ĐƯỢC LẮNG NGHE
+              </a>
+              <a href="#hieu-minh" class="btn-glass px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center text-center">
+                KHÁM PHÁ BẢN THÂN
+              </a>
+              <a href="#tiem-yeu-thuong" class="btn-glass px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold border-gold/45 text-champagne flex items-center justify-center text-center">
+                GHÉ THĂM TIỆM YÊU THƯƠNG
+              </a>
+              <a href="#su-kien" class="btn-glass px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold border-emeraldglow/50 text-emerald-200 flex items-center justify-center text-center">
+                THAM GIA CÙNG CHÚNG MÌNH
+              </a>
+            </div>
+          </div>
+
+          <!-- Home Overview Strip -->
+          <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+            <a href="#gioi-thieu" class="glass-panel card-hover rounded-2xl p-4 text-left">
+              <p class="text-xs text-electric font-bold uppercase">Giới thiệu</p>
+              <p class="text-sm font-extrabold text-champagne mt-1">Câu chuyện của CHẠM</p>
+            </a>
+            <a href="#dich-vu" class="glass-panel card-hover rounded-2xl p-4 text-left">
+              <p class="text-xs text-gold font-bold uppercase">Dịch vụ</p>
+              <p class="text-sm font-extrabold text-champagne mt-1">Chạm Nhẹ 0đ · Chạm Sâu 10k</p>
+            </a>
+            <a href="#tiem-yeu-thuong" class="glass-panel card-hover rounded-2xl p-4 text-left">
+              <p class="text-xs text-pink-300 font-bold uppercase">Tiệm yêu thương</p>
+              <p class="text-sm font-extrabold text-champagne mt-1">Tô màu · Sticker · Workshop</p>
+            </a>
+            <a href="#su-kien" class="glass-panel card-hover rounded-2xl p-4 text-left">
+              <p class="text-xs text-emerald-300 font-bold uppercase">Talkshow</p>
+              <p class="text-sm font-extrabold text-champagne mt-1">Burn-in, not burn out</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GIỚI THIỆU VỀ CHẠM -->
+      <section id="gioi-thieu" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 mb-10 border-gold/25">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold font-extrabold mb-2">Câu chuyện bằng hình ảnh</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold mb-4">Giới thiệu về CHẠM YÊU THƯƠNG</h2>
+            <blockquote class="text-base sm:text-xl italic text-champagne/95 border-l-4 border-gold pl-4 py-1 mb-6">
+              “Có những điều chúng ta không biết phải nói cùng ai. Có những ngày mọi thứ dường như trở nên khó khăn hơn một chút. Và đôi khi, chúng ta chỉ mong có một người ngồi xuống, lắng nghe mà không phán xét.”
+            </blockquote>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-electric mb-2">1. Chúng mình là ai?</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Dự án đồng hành tinh thần học đường do nhóm học sinh lớp 12A1 trường THPT Hùng Vương – D'Ran khởi xướng.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-gold mb-2">2. Vì sao CHẠM ra đời?</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Để tạo ra một không gian dịu dàng nơi áp lực học tập, cảm xúc và những điều chưa nói có chỗ được lắng nghe.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-pink-300 mb-2">3. Sứ mệnh</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Lan tỏa sự đồng cảm, nâng đỡ tinh thần đồng đẳng và giúp mỗi người nhận ra giá trị của bản thân.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-emerald-300 mb-2">4. Giá trị cốt lõi</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Lắng nghe không phán xét, thấu hiểu trước khi khuyên, tôn trọng quyền riêng tư và đồng hành chân thành.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-sunset mb-2">5. Điều CHẠM mong muốn mang đến</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Những cuộc trò chuyện ấm áp, góc tự khám phá bản thân và các hoạt động sáng tạo giàu năng lượng tích cực.</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-5">
+                <h3 class="text-base font-extrabold text-champagne mb-2">6. Cam kết với cộng đồng</h3>
+                <p class="text-sm text-slate-200 leading-relaxed">Minh bạch về giới hạn hỗ trợ đồng đẳng, không công khai câu chuyện trái phép và kết nối chuyên gia khi cần.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DỊCH VỤ LẮNG NGHE VÀ ĐỒNG HÀNH -->
+      <section id="dich-vu" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <p class="text-xs uppercase tracking-[0.25em] text-electric font-extrabold mb-2">Hỗ trợ đồng đẳng</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold mb-3">Dịch vụ lắng nghe &amp; đồng hành</h2>
+            <p class="text-sm text-slate-300">
+              Lưu ý: Dịch vụ là hoạt động lắng nghe và hỗ trợ đồng đẳng, <strong>không thay thế tư vấn tâm lý chuyên môn hoặc trị liệu</strong>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <!-- Gói Chạm Nhẹ -->
+            <div class="glass-panel card-hover rounded-3xl p-7 border-electric/35 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-electric/15 border border-electric/40 text-electric text-xs font-extrabold uppercase">Gói 01</span>
+                  <span class="text-2xl font-extrabold text-emerald-300">0đ – Miễn phí</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-champagne mb-4">GÓI CHẠM NHẸ</h3>
+                <ul class="space-y-2.5 text-sm text-slate-200">
+                  <li>• Gửi yêu cầu được lắng nghe.</li>
+                  <li>• Tiếp cận với các thành viên, trò chuyện cơ bản.</li>
+                  <li>• Có giới hạn thời gian trao đổi phù hợp.</li>
+                </ul>
+              </div>
+              <button type="button" onclick="selectPackageAndScroll('CHAM_NHE')" class="mt-7 btn-glass w-full py-3 rounded-2xl text-sm font-extrabold cursor-pointer">
+                Chọn Gói Chạm Nhẹ →
+              </button>
+            </div>
+
+            <!-- Gói Chạm Sâu -->
+            <div class="glass-panel card-hover rounded-3xl p-7 border-gold/50 flex flex-col justify-between bg-gradient-to-br from-royal/45 to-sapphire/80">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full bg-gold/20 border border-gold/45 text-gold text-xs font-extrabold uppercase">Gói 02</span>
+                  <span class="text-xl sm:text-2xl font-extrabold text-gold">10.000đ / lịch hẹn</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-champagne mb-4">GÓI CHẠM SÂU</h3>
+                <ul class="space-y-2.5 text-sm text-slate-200">
+                  <li>• Tối đa <strong>2 giờ</strong> cho một lịch hẹn (mức phí cho một lịch hẹn).</li>
+                  <li>• Đặt lịch theo ngày và khung giờ mong muốn (chờ CHẠM xác nhận).</li>
+                  <li>• Lựa chọn hình thức trực tuyến hoặc gặp trực tiếp nếu được xác nhận.</li>
+                  <li>• Có khoảng thời gian chia sẻ và cùng nhìn nhận vấn đề.</li>
+                  <li>• Không tự động gia hạn · Không giả lập thanh toán hay lịch trống.</li>
+                </ul>
+              </div>
+              <button type="button" onclick="selectPackageAndScroll('CHAM_SAU')" class="mt-7 btn-magic w-full py-3 rounded-2xl text-sm font-extrabold cursor-pointer">
+                Chọn Gói Chạm Sâu →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GẶP GỠ & TRÒ CHUYỆN -->
+      <section id="tro-chuyen" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 mb-10 flex flex-col md:flex-row items-center gap-5 border-gold/25">
+            <div class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-br from-gold to-sunset flex items-center justify-center text-midnight font-extrabold text-2xl shadow-[0_0_24px_rgba(251,191,36,0.5)]">★</div>
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-champagne">Gặp gỡ &amp; Trò chuyện</h2>
+              <p class="text-sm text-slate-200 mt-1">
+                “Chào mừng bạn đến với Góc trò chuyện! Bạn có thể lựa chọn bất kỳ thành viên nào để trò chuyện cùng mình nhé!”
+              </p>
+              <p class="text-xs text-amber-200 mt-2">
+                Minh bạch: Chưa có kết nối trực tuyến thời gian thực; phòng chat lưu cục bộ trên trình duyệt của bạn và có thể xóa bất kỳ lúc nào.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center flex flex-col">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-electric/30 to-royal border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">NT</div>
+              <h3 class="text-lg font-extrabold text-champagne">VÕ THỊ NGỌC TRÚC</h3>
+              <p class="text-xs text-electric font-bold mt-1">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-sm text-slate-300 mt-3 flex-1">Lắng nghe dịu dàng, tôn trọng nhịp cảm xúc cá nhân, đồng hành về áp lực học tập và chia sẻ đời sống.</p>
+              <button type="button" onclick="registerChatWithCompanion('Võ Thị Ngọc Trúc (12A1 – THPT Hùng Vương – D\'Ran)')" class="mt-5 btn-magic py-2.5 rounded-full text-xs sm:text-sm cursor-pointer">
+                ĐĂNG KÝ TRÒ CHUYỆN CÙNG MÌNH 
+              </button>
+            </div>
+
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center flex flex-col">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-magenta/35 to-royal border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">BN</div>
+              <h3 class="text-lg font-extrabold text-champagne">NGUYỄN NGỌC BẢO NHƯ</h3>
+              <p class="text-xs text-electric font-bold mt-1">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-sm text-slate-300 mt-3 flex-1">Tạo cảm giác an toàn để bạn bắt đầu từ những điều nhỏ nhất mà không lo bị phán xét.</p>
+              <button type="button" onclick="registerChatWithCompanion('Nguyễn Ngọc Bảo Như (12A1 – THPT Hùng Vương – D\'Ran)')" class="mt-5 btn-magic py-2.5 rounded-full text-xs sm:text-sm cursor-pointer">
+                ĐĂNG KÝ TRÒ CHUYỆN CÙNG MÌNH
+              </button>
+            </div>
+
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center flex flex-col">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emeraldglow/35 to-sapphire border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">DH</div>
+              <h3 class="text-lg font-extrabold text-champagne">TRẦN LÂM DUY HÙNG</h3>
+              <p class="text-xs text-electric font-bold mt-1">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-sm text-slate-300 mt-3 flex-1">Đồng hành trao đổi cởi mở, cùng nhìn nhận góc nhìn thực tế trong học tập và định hướng.</p>
+              <button type="button" onclick="registerChatWithCompanion('Trần Lâm Duy Hùng (12A1 – THPT Hùng Vương – D\'Ran)')" class="mt-5 btn-magic py-2.5 rounded-full text-xs sm:text-sm cursor-pointer">
+                ĐĂNG KÝ TRÒ CHUYỆN CÙNG MÌNH
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GỬI ĐẾN CHẠM – BIỂU MẪU 8 BƯỚC DẠNG PHONG THƯ -->
+      <section id="gui-gam" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-10">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold font-extrabold mb-2">A Message From Your Heart</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold mb-2">GỬI ĐẾN CHẠM – BIỂU MẪU CHIA SẺ</h2>
+            <p class="text-sm text-slate-300">Phong thư 8 bước có chọn người đồng hành.</p>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-6 sm:p-9 border-gold/35">
+            <!-- Stepper -->
+            <div class="flex items-center justify-between gap-1 mb-6 overflow-x-auto pb-2" id="wizardStepsBar"></div>
+
+            <form id="letterForm" action="https://formspree.io/f/xkjbkjry" method="POST" novalidate>
+              <!-- Honeypot -->
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+
+              <!-- Step 1: Topic -->
+              <div class="wizard-step space-y-4" data-step="1">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 1: Bạn muốn chia sẻ về điều gì?</h3>
+                <div id="topicChips" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+              </div>
+
+              <!-- Step 2: Support type + Companion selection -->
+              <div class="wizard-step hidden space-y-5" data-step="2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-champagne mb-3">Bước 2: Bạn mong muốn được hỗ trợ như thế nào?</h3>
+                  <div id="supportChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+                <div>
+                  <label for="companionSelect" class="block text-sm font-bold text-electric mb-1.5">Chọn người đồng hành (tùy chọn)</label>
+                  <select id="companionSelect" name="nguoi_dong_hanh" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white focus:border-gold focus:outline-none">
+                    <option value="Chưa chọn (Hệ thống điều phối)">Chưa chọn / Hệ thống điều phối</option>
+                    <option value="Võ Thị Ngọc Trúc (12A1 – THPT Hùng Vương – D'Ran)">Võ Thị Ngọc Trúc (12A1 – THPT Hùng Vương – D'Ran)</option>
+                    <option value="Nguyễn Ngọc Bảo Như (12A1 – THPT Hùng Vương – D'Ran)">Nguyễn Ngọc Bảo Như (12A1 – THPT Hùng Vương – D'Ran)</option>
+                    <option value="Trần Lâm Duy Hùng (12A1 – THPT Hùng Vương – D'Ran)">Trần Lâm Duy Hùng (12A1 – THPT Hùng Vương – D'Ran)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Step 3: Package -->
+              <div class="wizard-step hidden space-y-4" data-step="3">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 3: Chọn gói</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <label class="cursor-pointer rounded-2xl p-4 bg-white/5 border border-electric/35 hover:border-gold transition flex items-start gap-3">
+                    <input type="radio" name="goi_dich_vu" value="CHẠM NHẸ – 0đ" checked onchange="updateWizardUI()" class="mt-1 accent-amber-400" />
+                    <div>
+                      <p class="font-extrabold text-champagne">CHẠM NHẸ – 0đ</p>
+                      <p class="text-xs text-slate-300 mt-1">Miễn phí · Trò chuyện cơ bản, có giới hạn thời gian.</p>
+                    </div>
+                  </label>
+                  <label class="cursor-pointer rounded-2xl p-4 bg-white/5 border border-gold/45 hover:border-gold transition flex items-start gap-3">
+                    <input type="radio" name="goi_dich_vu" value="CHẠM SÂU – 10.000đ / tối đa 2 giờ" onchange="updateWizardUI()" class="mt-1 accent-amber-400" />
+                    <div>
+                      <p class="font-extrabold text-gold">CHẠM SÂU – 10.000đ</p>
+                      <p class="text-xs text-slate-300 mt-1">Tối đa 2 giờ · Chờ CHẠM xác nhận.</p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 4: Format -->
+              <div class="wizard-step hidden space-y-4" data-step="4">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 4: Hình thức đồng hành</h3>
+                <div id="formatChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              </div>
+
+              <!-- Step 5: Schedule (only for CHẠM SÂU) -->
+              <div class="wizard-step hidden space-y-4" data-step="5">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 5: Chọn lịch (Gói CHẠM SÂU)</h3>
+                <div id="scheduleNotice" class="rounded-2xl bg-electric/10 border border-electric/30 p-4 text-sm text-electric">
+                  Bạn đang chọn <strong>GÓI CHẠM SÂU</strong>. Hãy nhập ngày và khung giờ mong muốn (không hiển thị lịch trống giả; lịch hẹn chờ CHẠM xác nhận).
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="scheduleDate" class="block text-xs font-bold text-slate-200 mb-1">Ngày mong muốn</label>
+                    <input id="scheduleDate" name="ngay_mong_muon" type="text" inputmode="text" autocomplete="off" placeholder="Ví dụ: Thứ Bảy, ngày 15/01/2027" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                  <div>
+                    <label for="scheduleSlot" class="block text-xs font-bold text-slate-200 mb-1">Khung giờ mong muốn</label>
+                    <input id="scheduleSlot" name="khung_gio_mong_muon" type="text" inputmode="text" autocomplete="off" placeholder="Ví dụ: 19:30 - 21:00 hoặc sau 17 giờ" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                </div>
+              </div>
+
+
+
+
+
+
+              <!-- Step 6: Sharing -->
+              <div class="wizard-step hidden space-y-4" data-step="6">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 6: Điều bạn muốn chia sẻ</h3>
+                <div>
+                  <label for="storyContent" class="block text-sm font-bold text-electric mb-1.5">Nội dung chia sẻ *</label>
+                  <textarea id="storyContent" name="noi_dung_chia_se" rows="5" maxlength="5000" required placeholder="Bạn có thể kể theo cách tự nhiên nhất, không cần viết thật hoàn hảo..." class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-slate-400"></textarea>
+                </div>
+                <div>
+                  <label for="desiredOutcome" class="block text-sm font-bold text-electric mb-1.5">Bạn mong muốn nhận được điều gì?</label>
+                  <input id="desiredOutcome" name="dieu_mong_muon_nhan" type="text" placeholder="Ví dụ: Được lắng nghe và cùng nhìn rõ vấn đề hơn" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="companionStyle" class="block text-sm font-bold text-electric mb-1.5">Phong cách đồng hành mong muốn</label>
+                    <select id="companionStyle" name="phong_cach_dong_hanh" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white">
+                      <option value="Dịu dàng">Dịu dàng</option><option value="Thẳng thắn">Thẳng thắn</option><option value="Tập trung giải pháp">Tập trung giải pháp</option><option value="Từ từ">Từ từ</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="storyNote" class="block text-sm font-bold text-electric mb-1.5">Ghi chú thêm</label>
+                    <input id="storyNote" name="ghi_chu" type="text" placeholder="Điều khác bạn muốn nhắn gửi..." class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 7: Contact details (required for both packages) -->
+              <div class="wizard-step hidden space-y-4" data-step="7">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 7: Thông tin của bạn</h3>
+                <p class="text-xs text-slate-300">Các thông tin này giúp CHẠM xác nhận yêu cầu và phản hồi bạn.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="contactName" class="block text-sm font-bold text-electric mb-1.5">Tên hoặc biệt danh *</label>
+                    <input id="contactName" name="ten" type="text" required placeholder="Bạn muốn chúng mình gọi là gì?" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                  <div>
+                    <label for="contactDob" class="block text-sm font-bold text-electric mb-1.5">Ngày tháng năm sinh *</label>
+                    <input id="contactDob" name="ngay_sinh" type="text" inputmode="text" autocomplete="bday" required placeholder="Ví dụ: 15/08/2008" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                  <div>
+                    <label for="contactMethod" class="block text-sm font-bold text-electric mb-1.5">Bạn muốn nhận tin qua đâu? *</label>
+                    <select id="contactMethod" name="phuong_thuc_lien_he" required class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white">
+                      <option value="">-- Chọn phương thức --</option><option value="Messenger">Messenger</option><option value="Zalo">Zalo</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option><option value="Email">Email</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contactInfo" class="block text-sm font-bold text-electric mb-1.5">Tên tài khoản / thông tin liên hệ *</label>
+                    <input id="contactInfo" name="thong_tin_lien_he" type="text" required placeholder="Ví dụ: link trang cá nhân hoặc tên tài khoản" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                  </div>
+                </div>
+                <div>
+                  <label for="contactTime" class="block text-sm font-bold text-electric mb-1.5">Thời gian thuận tiện để nhận phản hồi</label>
+                  <input id="contactTime" name="thoi_gian_thuan_tien" type="text" placeholder="Ví dụ: Buổi tối sau 19 giờ" class="w-full rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-slate-400" />
+                </div>
+              </div>
+
+              <!-- Step 8: Review & Consent -->
+              <div class="wizard-step hidden space-y-4" data-step="8">
+                <h3 class="text-lg font-extrabold text-champagne">Bước 8: Kiểm tra và xác nhận</h3>
+                <div id="letterSummary" class="rounded-2xl bg-midnight/75 border border-white/15 p-4 text-xs sm:text-sm text-slate-200 space-y-1.5"></div>
+                <label class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 cursor-pointer">
+                  <input id="consentCheck" name="dong_y_xu_ly_du_lieu" value="Đồng ý" type="checkbox" class="mt-1 accent-amber-400" />
+                  <span>Tôi đồng ý để CHẠM YÊU THƯƠNG xử lý thông tin này qua Formspree nhằm phản hồi yêu cầu đồng hành. Tôi hiểu rằng nội dung không được lưu vào localStorage riêng tư và dịch vụ là hỗ trợ đồng đẳng.</span>
+                </label>
+              </div>
+
+              <!-- Feedback Banner -->
+              <div id="letterStatus" class="hidden mt-5 rounded-2xl px-4 py-3.5 text-sm whitespace-pre-line"></div>
+
+              <!-- Wizard Navigation -->
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button type="button" id="prevStepBtn" onclick="changeStep(-1)" class="btn-glass px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer">← Quay lại</button>
+                <button type="button" id="nextStepBtn" onclick="changeStep(1)" class="btn-magic px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Tiếp theo →</button>
+                <button type="submit" id="submitLetterBtn" class="hidden btn-magic px-7 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Gửi phong thư đến CHẠM</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GÓC HIỂU MÌNH -->
+      <section id="hieu-minh" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <p class="text-xs uppercase tracking-[0.25em] text-electric font-extrabold mb-2">Thư viện tự khám phá</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold mb-2">Góc hiểu mình</h2>
+            <p class="text-sm text-slate-300">Kết quả trắc nghiệm chỉ mang tính tham khảo, không chẩn đoán tâm lý.</p>
+          </div>
+
+          <!-- 6 Categories -->
+          <div class="flex flex-wrap justify-center gap-2 mb-8" id="hieuMinhCats"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Message Card & Reflection -->
+            <div class="glass-panel rounded-3xl p-6 space-y-5">
+              <div>
+                <p class="text-xs uppercase text-gold font-extrabold">Thẻ thông điệp</p>
+                <p id="dailyMessageCard" class="font-serif text-xl text-champagne mt-2 leading-relaxed">“Bạn không cần phải có một câu chuyện hoàn hảo mới xứng đáng được lắng nghe.”</p>
+                <button type="button" onclick="shuffleMessageCard()" class="mt-3 btn-glass px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer">Rút thẻ mới ✨</button>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <p class="text-xs uppercase text-electric font-extrabold">Câu hỏi tự suy ngẫm</p>
+                <p id="reflectionQuestion" class="text-sm text-slate-200 mt-2">Hôm nay điều gì khiến bạn thấy nhẹ nhõm nhất, dù chỉ trong 5 phút?</p>
+              </div>
+              <div class="pt-4 border-t border-white/10">
+                <p class="text-xs uppercase text-emerald-300 font-extrabold">Tài liệu tham khảo</p>
+                <p class="text-xs text-slate-300 mt-1.5">• Tổng đài Quốc gia Bảo vệ trẻ em: <strong>111</strong> · • Khi cần hỗ trợ chuyên môn, hãy tìm đến chuyên viên tâm lý hoặc người lớn đáng tin cậy.</p>
+              </div>
+            </div>
+
+            <!-- Journal (local reflection notes) -->
+            <div class="glass-panel rounded-3xl p-6 flex flex-col">
+              <h3 class="text-lg font-extrabold text-champagne mb-2">Nhật ký &amp; Hoạt động khám phá</h3>
+              <p class="text-xs text-slate-300 mb-3">Ghi chú cá nhân lưu trên trình duyệt của bạn (không gửi lên máy chủ).</p>
+              <textarea id="journalInput" rows="4" placeholder="Hôm nay mình cảm thấy..." class="w-full rounded-xl bg-midnight/80 border border-white/15 p-3 text-sm text-white"></textarea>
+              <button type="button" onclick="saveJournalEntry()" class="mt-3 btn-magic py-2 rounded-xl text-xs font-extrabold cursor-pointer">Lưu nhật ký cục bộ</button>
+              <div id="journalList" class="mt-4 space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+            </div>
+
+            <!-- Fun Quiz -->
+            <div class="glass-panel rounded-3xl p-6">
+              <h3 class="text-lg font-extrabold text-champagne mb-2">Bài trắc nghiệm vui</h3>
+              <p class="text-xs text-amber-200 mb-4">Chỉ mang tính tham khảo, không chẩn đoán tâm lý.</p>
+              <div class="space-y-3 text-sm">
+                <p class="font-bold text-slate-100">Khi đang mệt vì học tập, bạn thường:</p>
+                <button type="button" onclick="showQuizResult('Nghe nhạc và viết vài dòng ra giấy', 'Bạn cần một khoảng lặng dịu dàng — thử Gói Chạm Nhẹ hoặc Khu tô màu nhé.')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 cursor-pointer">A. Nghe nhạc &amp; viết vài dòng</button>
+                <button type="button" onclick="showQuizResult('Muốn có người trò chuyện sâu hơn', 'Bạn có thể gửi phong thư và chọn Gói Chạm Sâu (chờ xác nhận).')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 cursor-pointer">B. Muốn có người trò chuyện</button>
+                <button type="button" onclick="showQuizResult('Làm việc tay chân để giải tỏa', 'Thử tự tay tô màu hoặc tham gia Workshop Vẽ tranh nhé.')" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 cursor-pointer">C. Vẽ / làm điều sáng tạo</button>
+              </div>
+              <div id="quizResultBox" class="hidden mt-4 rounded-xl bg-gold/15 border border-gold/40 p-3.5 text-xs text-champagne"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TIỆM YÊU THƯƠNG -->
+      <section id="tiem-yeu-thuong" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto space-y-14">
+          <div class="text-center max-w-3xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold font-extrabold mb-2">Cửa tiệm nhỏ trong thế giới CHẠM</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold mb-2">Tiệm yêu thương</h2>
+            <p class="text-sm text-slate-300">Quà tặng miễn phí &amp; Khu tự tay tô màu · Thiết kế theo yêu cầu (4.000đ) · Góc Workshop.</p>
+          </div>
+
+          <!-- 7.1 Quà tặng miễn phí + Khu tự tay tô màu -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border-gold/25">
+            <h3 class="font-serif text-2xl font-bold text-champagne mb-5">1. Góc quà tặng miễn phí &amp; Khu tự tay tô màu</h3>
+
+            <!-- Coloring Area on White Background -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+              <div class="lg:col-span-7 rounded-2xl bg-white p-4 shadow-xl border-4 border-gold/40">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-midnight">
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="loadColoringTemplate(0)" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white cursor-pointer">Mẫu 1: Đôi bạn &amp; Ngôi sao</button>
+                    <button type="button" onclick="loadColoringTemplate(1)" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-900 cursor-pointer">Mẫu 2: Ngôi nhà ấm</button>
+                    <button type="button" onclick="loadColoringTemplate(2)" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-200 text-slate-900 cursor-pointer">Mẫu 3: Bầu trời sao</button>
+                  </div>
+                  <button type="button" onclick="clearColoringCanvas()" class="px-3 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800 cursor-pointer">Xóa màu</button>
+                </div>
+                <canvas id="coloringCanvas" width="600" height="380" class="w-full h-auto rounded-xl border border-slate-300 touch-none cursor-crosshair bg-white"></canvas>
+              </div>
+
+              <div class="lg:col-span-5 space-y-4">
+                <div>
+                  <p class="text-xs font-extrabold uppercase text-gold mb-2">Bảng màu</p>
+                  <div id="paletteSwatches" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div>
+                  <label for="brushSize" class="block text-xs font-bold text-slate-200 mb-1">Cỡ cọ tô màu</label>
+                  <input id="brushSize" type="range" min="4" max="28" value="12" class="w-full accent-amber-400" />
+                </div>
+                <button type="button" onclick="downloadColoringPNG()" class="btn-magic w-full py-3 rounded-xl text-sm font-extrabold cursor-pointer">
+                  Lưu tranh về máy (PNG)
+                </button>
+
+                <!-- Sticker CHẠM -->
+                <div class="pt-4 border-t border-white/10">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <p class="text-xs font-extrabold uppercase text-electric">Sticker CHẠM (Ngôi sao cảm xúc)</p>
+                    <span class="text-[10px] text-champagne/80">Chạm để ghim lên tranh</span>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center text-xs">
+                    <button type="button" onclick="stampStickerOnCanvas('happy')" class="group relative rounded-2xl bg-gradient-to-b from-amber-400/15 via-sapphire/80 to-midnight p-3 border border-gold/30 hover:border-gold hover:-translate-y-0.5 transition cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
+                      <svg class="w-12 h-12 mx-auto drop-shadow-[0_0_12px_rgba(251,191,36,0.65)]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="starGradHappy" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#fffbeb"/>
+                            <stop offset="55%" stop-color="#fbbf24"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                          </radialGradient>
+                        </defs>
+                        <path d="M32 5l7.9 16.4 18.1 2.4-13.2 12.6 3.3 18L32 45.6 13.9 54l3.3-18L4 23.4l18.1-2.4L32 5z" fill="url(#starGradHappy)" stroke="#fef3c7" stroke-width="1.4" stroke-linejoin="round"/>
+                        <ellipse cx="22.5" cy="34.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.55"/>
+                        <ellipse cx="41.5" cy="34.5" rx="3.4" ry="2.1" fill="#fb7185" opacity="0.55"/>
+                        <path d="M23.5 30.5c1.5-2.6 4.5-2.6 6 0" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M34.5 30.5c1.5-2.6 4.5-2.6 6 0" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M26.5 36.5c2.8 3.6 8.2 3.6 11 0" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>
+                      </svg>
+                      <span class="mt-1.5 block font-extrabold text-champagne group-hover:text-gold">Vui</span>
+                    </button>
+
+                    <button type="button" onclick="stampStickerOnCanvas('laugh')" class="group relative rounded-2xl bg-gradient-to-b from-fuchsia-500/15 via-sapphire/80 to-midnight p-3 border border-pink-300/30 hover:border-pink-300 hover:-translate-y-0.5 transition cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
+                      <svg class="w-12 h-12 mx-auto drop-shadow-[0_0_12px_rgba(244,114,182,0.55)]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="starGradLaugh" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#fffbeb"/>
+                            <stop offset="55%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#c026d3"/>
+                          </radialGradient>
+                        </defs>
+                        <path d="M32 5l7.9 16.4 18.1 2.4-13.2 12.6 3.3 18L32 45.6 13.9 54l3.3-18L4 23.4l18.1-2.4L32 5z" fill="url(#starGradLaugh)" stroke="#fde68a" stroke-width="1.4" stroke-linejoin="round"/>
+                        <ellipse cx="21.5" cy="34" rx="3.5" ry="2.2" fill="#fb7185" opacity="0.6"/>
+                        <ellipse cx="42.5" cy="34" rx="3.5" ry="2.2" fill="#fb7185" opacity="0.6"/>
+                        <path d="M23 30l3.2-3 3.2 3" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M34.6 30l3.2-3 3.2 3" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M24.5 35.5h15c0 5.5-3.4 8.5-7.5 8.5s-7.5-3-7.5-8.5z" fill="#881337" stroke="#1e1b4b" stroke-width="1.8"/>
+                        <path d="M27.5 41.8c1.5-2.2 7.5-2.2 9 0" fill="#fb7185"/>
+                      </svg>
+                      <span class="mt-1.5 block font-extrabold text-pink-200 group-hover:text-white">Cười</span>
+                    </button>
+
+                    <button type="button" onclick="stampStickerOnCanvas('sad')" class="group relative rounded-2xl bg-gradient-to-b from-sky-400/15 via-sapphire/80 to-midnight p-3 border border-electric/30 hover:border-electric hover:-translate-y-0.5 transition cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
+                      <svg class="w-12 h-12 mx-auto drop-shadow-[0_0_12px_rgba(56,189,248,0.5)]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="starGradSad" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="55%" stop-color="#eab308"/>
+                            <stop offset="100%" stop-color="#4338ca"/>
+                          </radialGradient>
+                        </defs>
+                        <path d="M32 5l7.9 16.4 18.1 2.4-13.2 12.6 3.3 18L32 45.6 13.9 54l3.3-18L4 23.4l18.1-2.4L32 5z" fill="url(#starGradSad)" stroke="#bae6fd" stroke-width="1.4" stroke-linejoin="round"/>
+                        <path d="M23.5 31.2c2 1.8 4.4 1.8 6.4 0" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M34.1 31.2c2 1.8 4.4 1.8 6.4 0" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M28 39.2c2.5-2 5.5-2 8 0" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round"/>
+                        <path d="M40.5 34.5c-1.8 3.2-1.8 5.2 0 6.4 1.8-1.2 1.8-3.2 0-6.4z" fill="#38bdf8"/>
+                      </svg>
+                      <span class="mt-1.5 block font-extrabold text-sky-200 group-hover:text-white">Buồn</span>
+                    </button>
+
+                    <button type="button" onclick="stampStickerOnCanvas('sulky')" class="group relative rounded-2xl bg-gradient-to-b from-violet-400/15 via-sapphire/80 to-midnight p-3 border border-violetglow/35 hover:border-violet-300 hover:-translate-y-0.5 transition cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
+                      <svg class="w-12 h-12 mx-auto drop-shadow-[0_0_12px_rgba(167,139,250,0.55)]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <defs>
+                          <radialGradient id="starGradSulky" cx="35%" cy="28%" r="72%">
+                            <stop offset="0%" stop-color="#fdf4ff"/>
+                            <stop offset="55%" stop-color="#f59e0b"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                          </radialGradient>
+                        </defs>
+                        <path d="M32 5l7.9 16.4 18.1 2.4-13.2 12.6 3.3 18L32 45.6 13.9 54l3.3-18L4 23.4l18.1-2.4L32 5z" fill="url(#starGradSulky)" stroke="#f5d0fe" stroke-width="1.4" stroke-linejoin="round"/>
+                        <circle cx="25.5" cy="31" r="3.4" fill="#1e1b4b"/>
+                        <circle cx="38.5" cy="31" r="3.4" fill="#1e1b4b"/>
+                        <circle cx="24.4" cy="29.6" r="1.3" fill="#fff"/>
+                        <circle cx="37.4" cy="29.6" r="1.3" fill="#fff"/>
+                        <path d="M22.5 26.5l5.2 2" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M41.5 26.5l-5.2 2" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M28.5 39.5c1.8-2.4 5.2-2.4 7 0" stroke="#1e1b4b" stroke-width="2.3" stroke-linecap="round"/>
+                      </svg>
+                      <span class="mt-1.5 block font-extrabold text-violet-200 group-hover:text-white">Tủi thân</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Free Mental Gifts -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <h4 class="font-bold text-champagne">Thiệp động viên &amp; Lời nhắn tích cực</h4>
+                <p class="text-xs text-slate-300 mt-1">“Hôm nay bạn đã cố gắng đủ rồi, hãy cho phép mình thở chậm lại.”</p>
+                <button type="button" onclick="downloadTextGift('thiep-dong-vien-cham.txt', 'CHẠM YÊU THƯƠNG – THIỆP ĐỘNG VIÊN\n\nHôm nay bạn đã cố gắng đủ rồi. Không phải nỗi buồn nào cũng cần một lời giải đáp ngay lập tức.')" class="mt-3 btn-glass px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tải thiệp (.txt)</button>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <h4 class="font-bold text-champagne">Bộ câu hỏi khám phá bản thân</h4>
+                <p class="text-xs text-slate-300 mt-1">5 câu hỏi nhẹ nhàng giúp bạn nhận diện cảm xúc và ranh giới cá nhân.</p>
+                <button type="button" onclick="downloadTextGift('cau-hoi-kham-pha-ban-than.txt', '1. Điều gì khiến mình mỉm cười tuần qua?\n2. Mình đang ôm giữ áp lực nào?\n3. Mình cần nghỉ ngơi ở khía cạnh nào?\n4. Ai là người mình thấy an toàn khi trò chuyện?\n5. Điều nhỏ nhất mình muốn gửi cho bản thân là gì?')" class="mt-3 btn-glass px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tải bộ câu hỏi</button>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <h4 class="font-bold text-champagne">Thư gửi chính mình</h4>
+                <p class="text-xs text-slate-300 mt-1">Mẫu thư trống để bạn viết những lời dịu dàng dành cho tương lai.</p>
+                <button type="button" onclick="downloadTextGift('thu-gui-chinh-minh.txt', 'Gửi mình của ngày mai,\n\nMong rằng hôm nay mình đã đủ bao dung với bản thân...')" class="mt-3 btn-glass px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Tải mẫu thư</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7.2 Thiết kế theo yêu cầu (4.000đ) -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border-magenta/35">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-serif text-2xl font-bold text-champagne">2. Góc thiết kế theo yêu cầu</h3>
+                <p class="text-xs text-slate-300">Website yêu thương dành riêng cho chính bạn · Lời nhắn thiết kế riêng · Trạng thái: Chờ xác nhận (không giả lập thanh toán).</p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-sm font-extrabold">4.000đ / sản phẩm</span>
+            </div>
+
+            <form id="customDesignForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="hidden" name="loai_bieu_mau" value="Dat_thiet_ke_theo_yeu_cau_4000d" />
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <input name="ten_hoac_biet_danh" required placeholder="Tên hoặc biệt danh *" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
+              <input name="chu_de" required placeholder="Chủ đề *" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
+              <input name="mau_sac_yeu_thich" placeholder="Màu sắc yêu thích" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
+              <input name="phong_cach" placeholder="Phong cách" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white" />
+              <input name="thong_tin_lien_he" required placeholder="Thông tin liên hệ *" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white sm:col-span-2" />
+              <textarea name="ky_uc_quan_trong" rows="2" placeholder="Những ký ức quan trọng" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white"></textarea>
+              <textarea name="noi_dung_can_xuat_hien" rows="2" placeholder="Nội dung cần xuất hiện" class="rounded-xl bg-midnight/80 border border-white/15 px-4 py-2.5 text-sm text-white"></textarea>
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <span id="designStatus" class="text-xs text-champagne"></span>
+                <button type="submit" class="btn-magic px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+                  GỬI Ý TƯỞNG CHO CHẠM
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 7.3 Góc Workshop -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 border-emeraldglow/30">
+            <h3 class="font-serif text-2xl font-bold text-champagne mb-2">3. Góc Workshop</h3>
+            <p class="text-xs text-amber-200 mb-6">Các hoạt động dưới đây là <strong>sự kiện minh họa / dự kiến</strong> (chưa có lịch cố định được xác nhận; nếu gặp tại quán cafe chi phí ăn uống tự chi trả, dành riêng cho bạn đăng ký Chạm Sâu khi áp dụng).</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7">
+              <div class="rounded-2xl bg-gradient-to-br from-royal/70 to-sapphire border border-white/15 p-5">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-gold/20 text-gold">Minh họa</span>
+                <h4 class="font-serif text-lg font-bold text-champagne mt-2">WORKSHOP HÁT HÒ</h4>
+                <p class="text-xs text-slate-200 mt-2 leading-relaxed">Cùng hát những bài hát yêu thích, nghe nhạc, chia sẻ cảm xúc qua âm nhạc cùng thành viên BTC.</p>
+                <p class="text-[11px] text-electric mt-3">Hình thức: Online / Trực tiếp · Chờ thông báo lịch</p>
+              </div>
+              <div class="rounded-2xl bg-gradient-to-br from-sapphire to-midnight border border-white/15 p-5">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-gold/20 text-gold">Minh họa</span>
+                <h4 class="font-serif text-lg font-bold text-champagne mt-2">WORKSHOP NÓI CHUYỆN</h4>
+                <p class="text-xs text-slate-200 mt-2 leading-relaxed">Gặp gỡ, trò chuyện, kết nối, chơi trò chơi nhẹ nhàng và chia sẻ những câu chuyện.</p>
+                <p class="text-[11px] text-electric mt-3">Hình thức: Online / Trực tiếp · Chờ thông báo lịch</p>
+              </div>
+              <div class="rounded-2xl bg-gradient-to-br from-magenta/25 to-sapphire border border-white/15 p-5">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-gold/20 text-gold">Minh họa</span>
+                <h4 class="font-serif text-lg font-bold text-champagne mt-2">WORKSHOP VẼ TRANH</h4>
+                <p class="text-xs text-slate-200 mt-2 leading-relaxed">Cùng sáng tạo, vẽ những điều mình thích và thể hiện cảm xúc qua màu sắc.</p>
+                <p class="text-[11px] text-electric mt-3">Hình thức: Online / Trực tiếp · Chờ thông báo lịch</p>
+              </div>
+            </div>
+
+            <form id="workshopForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="hidden" name="loai_bieu_mau" value="Dang_ky_workshop" />
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <select name="workshop" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white">
+                <option value="Workshop Hát hò">Workshop Hát hò</option>
+                <option value="Workshop Nói chuyện">Workshop Nói chuyện</option>
+                <option value="Workshop Vẽ tranh">Workshop Vẽ tranh</option>
+              </select>
+              <input name="ho_ten" required placeholder="Họ và tên *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              <input name="lien_he" required placeholder="Thông tin liên hệ *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-3">
+                <span id="workshopStatus" class="text-xs text-champagne"></span>
+                <button type="submit" class="btn-magic px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+                  Đăng ký quan tâm Workshop
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. GÓC NHỮNG ĐIỀU CHƯA KỂ -->
+      <section id="cau-chuyen" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <p class="text-xs uppercase tracking-[0.25em] text-gold font-extrabold mb-2">Góc câu chuyện</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold">Góc những điều chưa kể</h2>
+            <p class="text-sm text-slate-300 mt-2">“Mỗi câu chuyện đều có giá trị, bởi phía sau mỗi dòng chữ là một thế giới cảm xúc riêng.”</p>
+          </div>
+          <div id="storiesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- 10. TALKSHOW & SỰ KIỆN + FORM CỘNG TÁC VIÊN -->
+      <section id="su-kien" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto space-y-8">
+          <div class="text-center max-w-3xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.25em] text-electric font-extrabold mb-2">Tư liệu tham gia sự kiện</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold">Talkshow &amp; Sự kiện – Burn-in, not burn out</h2>
+            <p class="text-sm text-slate-300 mt-2">Ngày tổ chức: <strong>14/07/2026</strong> · Đơn vị tổ chức: <strong>F.O.R.U</strong></p>
+          </div>
+
+          <!-- Cinema Event Card (Text-only, no certificate image/frame) -->
+          <div class="glass-panel rounded-3xl border border-gold/35 overflow-hidden bg-gradient-to-br from-royal/55 via-sapphire/80 to-midnight/95 shadow-[0_24px_60px_rgba(5,10,24,0.75)]">
+            <div class="px-6 py-4 sm:px-8 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-midnight/60">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold via-sunset to-magenta flex items-center justify-center text-midnight font-extrabold shadow-[0_0_18px_rgba(251,191,36,0.45)]">
+                  ✦
+                </div>
+                <div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-champagne">Talkshow “Burn-in, not burn out”</h3>
+                  <p class="text-xs text-electric">Ngày 14/07/2026 · Do F.O.R.U tổ chức</p>
+                </div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-extrabold uppercase tracking-wider">
+                Ghi nhận tham gia
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Ghi nhận tham gia & Diễn giả -->
+              <div class="lg:col-span-5 space-y-4">
+                <div class="rounded-2xl bg-white/5 border border-emeraldglow/30 p-4">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-1.5">Thành viên tham gia</p>
+                  <p class="text-sm text-slate-100 leading-relaxed">
+                    <strong>Võ Thị Ngọc Trúc</strong> đã trực tiếp tham gia buổi talkshow này.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 border border-electric/30 p-4">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-electric mb-1.5">Diễn giả khách mời</p>
+                  <p class="text-base font-extrabold text-champagne">Dr. Cope Feurer</p>
+                  <ul class="mt-2 space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                    <li>• Clinical Assistant Professor tại <strong>University of North Carolina at Chapel Hill, USA</strong>.</li>
+                    <li>• PhD in Clinical Psychology từ <strong>Binghamton University – SUNY</strong>.</li>
+                    <li>• Tham gia chương trình <strong>CHAAMP</strong> từ năm 2024.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Nội dung đã lắng nghe & trao đổi -->
+              <div class="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-midnight/60 border border-gold/25 p-5 sm:p-6">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-gold mb-2">Nội dung đã lắng nghe &amp; trao đổi</p>
+                  <h4 class="font-serif text-xl sm:text-2xl font-bold text-champagne mb-3">
+                    Hiểu về áp lực, sức khỏe tinh thần và sự cân bằng
+                  </h4>
+                  <p class="text-sm text-slate-200 leading-relaxed mb-4">
+                    Trong buổi talkshow, người tham gia đã được lắng nghe cách tiếp cận tâm lý học dựa trên sự kết hợp giữa:
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <div class="rounded-xl bg-electric/10 border border-electric/30 p-3 text-center">
+                      <p class="text-xs font-extrabold text-electric">Khoa học thần kinh</p>
+                      <p class="text-[11px] text-slate-300 mt-0.5">(Neuroscience)</p>
+                    </div>
+                    <div class="rounded-xl bg-magenta/10 border border-magenta/30 p-3 text-center">
+                      <p class="text-xs font-extrabold text-pink-300">Sinh lý học</p>
+                      <p class="text-[11px] text-slate-300 mt-0.5">(Physiology)</p>
+                    </div>
+                    <div class="rounded-xl bg-emeraldglow/10 border border-emeraldglow/30 p-3 text-center">
+                      <p class="text-xs font-extrabold text-emerald-300">Hành vi</p>
+                      <p class="text-[11px] text-slate-300 mt-0.5">(Behavior)</p>
+                    </div>
+                  </div>
+                  <p class="text-sm text-slate-200 leading-relaxed">
+                    Cùng những góc nhìn thực tế về áp lực, sức khỏe tinh thần và sự cân bằng trong cuộc sống — làm nền tảng tham khảo giúp dự án đồng hành dịu dàng và thấu hiểu hơn.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collaborator Registration Form -->
+          <div class="glass-panel rounded-3xl p-6 sm:p-7 border-emeraldglow/30">
+            <h3 class="font-serif text-xl font-bold text-champagne mb-2">Đăng ký cộng tác viên cùng CHẠM</h3>
+            <form id="collabForm" action="https://formspree.io/f/xkjbkjry" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="hidden" name="loai_bieu_mau" value="Dang_ky_cong_tac_vien" />
+              <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+              <input name="ho_ten" required placeholder="Họ và tên *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              <input name="vai_tro_mong_muon" required placeholder="Lĩnh vực muốn đóng góp *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              <input name="lien_he" required placeholder="Thông tin liên hệ *" class="rounded-xl bg-midnight/80 border border-white/15 px-3.5 py-2.5 text-sm text-white" />
+              <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-3">
+                <span id="collabStatus" class="text-xs text-champagne"></span>
+                <button type="submit" class="btn-magic px-6 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">Gửi đăng ký cộng tác viên</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ĐỘI NGŨ NGƯỜI ĐỒNG HÀNH – BEHIND THE LIGHT -->
+      <section id="doi-ngu" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-10">
+            <p class="text-xs uppercase tracking-[0.25em] text-emerald-300 font-extrabold mb-2">Behind The Light</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-champagne glow-gold">Đội ngũ người đồng hành</h2>
+            <p class="text-sm text-slate-200 mt-3 leading-relaxed">
+              “Người đồng hành của CHẠM có kinh nghiệm tham gia các workshop về tâm lý học, có cơ hội tiếp xúc và trao đổi với chuyên gia tư vấn tâm lý nước ngoài, đặc biệt trong những chủ đề liên quan đến học tập, áp lực và sự phát triển của học sinh.”
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-gold/30 to-royal border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">NT</div>
+              <h3 class="text-lg font-extrabold text-champagne">VÕ THỊ NGỌC TRÚC</h3>
+              <p class="text-xs text-electric font-bold">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-xs text-slate-300 mt-3">Chủ đề quan tâm: Áp lực học tập, cân bằng cảm xúc, kết nối đồng đẳng.</p>
+              <p class="text-xs text-emerald-200 mt-2">Lĩnh vực đồng hành: Lắng nghe &amp; điều phối nội dung.</p>
+            </div>
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-magenta/30 to-royal border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">BN</div>
+              <h3 class="text-lg font-extrabold text-champagne">NGUYỄN NGỌC BẢO NHƯ</h3>
+              <p class="text-xs text-electric font-bold">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-xs text-slate-300 mt-3">Chủ đề quan tâm: Khám phá bản thân, tình bạn, sự tự tin.</p>
+              <p class="text-xs text-emerald-200 mt-2">Lĩnh vực đồng hành: Lắng nghe &amp; sáng tạo thông điệp.</p>
+            </div>
+            <div class="glass-panel card-hover rounded-3xl p-6 text-center">
+              <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emeraldglow/30 to-sapphire border-2 border-gold/50 flex items-center justify-center text-2xl font-serif font-bold text-champagne mb-4">DH</div>
+              <h3 class="text-lg font-extrabold text-champagne">TRẦN LÂM DUY HÙNG</h3>
+              <p class="text-xs text-electric font-bold">Lớp 12A1 · THPT Hùng Vương – D'Ran</p>
+              <p class="text-xs text-slate-300 mt-3">Chủ đề quan tâm: Định hướng tương lai, giải tỏa căng thẳng.</p>
+              <p class="text-xs text-emerald-200 mt-2">Lĩnh vực đồng hành: Lắng nghe &amp; hỗ trợ kỹ thuật.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. QUYỀN RIÊNG TƯ VÀ AN TOÀN -->
+      <section id="quyen-rieng-tu" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10 reveal">
+        <div class="max-w-5xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border-amber-400/35">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-champagne mb-4">Quyền riêng tư &amp; An toàn</h2>
+          <ul class="space-y-2 text-sm text-slate-200 leading-relaxed">
+            <li>• Không tự ý công khai câu chuyện hoặc dùng nội dung chia sẻ cho truyền thông khi chưa có sự đồng ý.</li>
+            <li>• Chỉ thu thập dữ liệu cần thiết; không cam kết bảo mật tuyệt đối trên môi trường mạng.</li>
+            <li>• Bạn có thể yêu cầu chỉnh sửa hoặc xóa dữ liệu qua kênh liên hệ của dự án; nội dung chia sẻ riêng tư không lưu vào localStorage.</li>
+            <li>• <strong>Không xem CHẠM là dịch vụ khẩn cấp hoặc thay thế hỗ trợ chuyên môn.</strong> Khi vấn đề vượt quá khả năng hỗ trợ đồng đẳng, hãy tìm đến người lớn đáng tin cậy, gia đình, nhà trường hoặc chuyên gia/cơ sở y tế phù hợp.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-midnight/95 py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+        <div class="md:col-span-2">
+          <p class="font-serif text-xl font-bold text-champagne">CHẠM YÊU THƯƠNG</p>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            “CHẠM YÊU THƯƠNG – Một ánh sáng nhỏ, một sự lắng nghe, một hành trình dịu dàng hơn.”
+          </p>
+          <p class="text-xs text-slate-400 mt-2">Lớp 12A1 – Trường THPT Hùng Vương – D'Ran, Lâm Đồng.</p>
+        </div>
+        <div>
+          <p class="font-bold text-gold mb-2 text-xs uppercase">Liên kết</p>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li><a href="#gioi-thieu" class="hover:text-gold">Giới thiệu</a></li>
+            <li><a href="#dich-vu" class="hover:text-gold">Dịch vụ</a></li>
+            <li><a href="#tiem-yeu-thuong" class="hover:text-gold">Tiệm yêu thương</a></li>
+            <li><a href="#gui-gam" class="hover:text-gold">Gửi đến CHẠM</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-bold text-gold mb-2 text-xs uppercase">Chính sách &amp; Điều khoản</p>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li><a href="#quyen-rieng-tu" class="hover:text-gold">Chính sách quyền riêng tư</a></li>
+            <li><a href="#quyen-rieng-tu" class="hover:text-gold">Điều khoản hỗ trợ đồng đẳng</a></li>
+            <li><a href="#su-kien" class="hover:text-gold">Tư liệu Talkshow</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS: CHAT ROOM & 3D STORY BOOK                                     -->
+  <!-- ===================================================================== -->
+  <div id="chatModal" class="hidden fixed inset-0 z-50 bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-lg rounded-3xl overflow-hidden border-gold/40 flex flex-col max-h-[85vh]">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between bg-sapphire/80">
+        <div>
+          <h3 id="chatMemberName" class="font-bold text-champagne text-sm sm:text-base">Góc trò chuyện</h3>
+          <p id="chatMemberInfo" class="text-[11px] text-electric"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearChatHistory()" class="text-xs px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-200 cursor-pointer">Xóa lịch sử</button>
+          <button type="button" onclick="closeChatRoom()" class="text-xs px-2.5 py-1 rounded-lg bg-white/10 text-white cursor-pointer">Đóng</button>
+        </div>
+      <div class="px-5 py-2 bg-amber-500/10 text-[11px] text-amber-200 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <span>Bạn hãy đăng ký biểu mẫu để trò chuyện cùng mình nhé!</span>
+        <button type="button" onclick="goToRegistrationFromModal()" class="text-gold font-extrabold underline cursor-pointer">Mở biểu mẫu đăng ký →</button>
+      </div>
+      <div id="chatMessages" class="flex-1 p-5 space-y-3 overflow-y-auto"></div>
+      <form id="chatForm" class="p-4 border-t border-white/10 flex gap-2 bg-midnight/80">
+        <input id="chatInput" type="text" placeholder="Viết lời nhắn của bạn..." class="flex-1 rounded-xl bg-white/10 border border-white/15 px-3.5 py-2 text-sm text-white focus:outline-none" />
+        <button type="submit" class="btn-magic px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="storyModal" class="hidden fixed inset-0 z-50 bg-midnight/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel w-full max-w-xl rounded-3xl p-6 sm:p-8 border-gold/45">
+      <div class="flex items-center justify-between mb-3">
+        <span id="storyModalCat" class="text-xs font-extrabold uppercase text-gold"></span>
+        <button type="button" onclick="closeStoryModal()" class="text-xs px-3 py-1 rounded-lg bg-white/10 cursor-pointer">Đóng</button>
+      </div>
+      <h3 id="storyModalTitle" class="font-serif text-2xl font-bold text-champagne mb-3"></h3>
+      <p id="storyModalContent" class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6"></p>
+      <div class="flex items-center justify-between border-t border-white/10 pt-4">
+        <button type="button" onclick="toggleStoryHeart()" class="btn-glass px-4 py-2 rounded-xl text-xs font-bold text-pink-300 cursor-pointer">
+          ❤️ Gửi lời động viên (<span id="storyHeartCount">0</span>)
+        </button>
+        <span class="text-xs text-slate-400">Lưu cục bộ</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* -------------------------------------------------------------------
+     * 1. AMBIENT STARFIELD & REDUCED EFFECTS
+     * ------------------------------------------------------------------- */
+    let reducedEffects = false;
+    function toggleReducedEffects() {
+      reducedEffects = !reducedEffects;
+      document.body.classList.toggle('reduced-effects', reducedEffects);
+      const btn = document.getElementById('cinemaReduceBtn');
+      if (btn) btn.textContent = reducedEffects ? '⚡ Hiệu ứng: Tiết kiệm' : '⚡ Hiệu ứng: Đầy đủ';
+    }
+
+    const ambCanvas = document.getElementById('ambientCanvas');
+    const ambCtx = ambCanvas.getContext('2d');
+    const ambStars = Array.from({ length: 55 }, (_, i) => ({
+      x: (i * 97) % 1000,
+      y: (i * 61) % 800,
+      r: (i % 3) + 0.8,
+      spd: 0.15 + (i % 5) * 0.05
+    }));
+
+    function resizeAmbient() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', () => { resizeAmbient(); resizeCinematic(); });
+    resizeAmbient();
+
+    function loopAmbient(ts) {
+      ambCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
+      const t = ts * 0.001;
+      for (const s of ambStars) {
+        const y = (s.y + (reducedEffects ? 0 : t * s.spd * 25)) % ambCanvas.height;
+        const x = s.x % ambCanvas.width;
+        const alpha = 0.25 + 0.5 * Math.sin(t * 1.8 + s.r);
+        ambCtx.fillStyle = s.r > 2 ? `rgba(253,230,138,${alpha})` : `rgba(125,211,252,${alpha})`;
+        ambCtx.beginPath();
+        ambCtx.arc(x, y, s.r, 0, Math.PI * 2);
+        ambCtx.fill();
+      }
+      requestAnimationFrame(loopAmbient);
+    }
+    requestAnimationFrame(loopAmbient);
+
+    /* -------------------------------------------------------------------
+     * 2. WEB AUDIO API (OFF BY DEFAULT) - PIANO, PAD & SPARKLE CHIME
+     * ------------------------------------------------------------------- */
+    let audioCtx = null;
+    let audioTimer = null;
+    let audioOn = false;
+    let audioStep = 0;
+    let musicMasterGain = null;
+    let musicFilter = null;
+    let musicDelay = null;
+    let musicFeedback = null;
+
+    // Bảng tần số chuẩn A4 = 440Hz cho bản nhạc "Mưa Rơi Trên Phím Cũ"
+    const NOTE_HZ = {
+      A1: 55.00,
+      G1: 49.00,
+      C2: 65.41,
+      D2: 73.42,
+      E2: 82.41,
+      F2: 87.31,
+      G2: 98.00,
+      A2: 110.00,
+      B2: 123.47,
+      C3: 130.81,
+      D3: 146.83,
+      E3: 164.81,
+      F3: 174.61,
+      G3: 196.00,
+      Gs3: 207.65,
+      A3: 220.00,
+      B3: 246.94,
+      E4: 329.63,
+      Gs4: 415.30,
+      A4: 440.00,
+      B4: 493.88,
+      C5: 523.25,
+      D5: 587.33,
+      E5: 659.25,
+    };
+
+    // Mỗi phần tử là 1 ô nhịp 4/4 (4 phách), left/right là mảng 4 phần tử tương ứng phách 1-2-3-4
+    // null = ngân tiếp / nghỉ, mảng nhiều nốt = đánh cùng lúc ( )
+    const RAIN_ON_OLD_KEYS_SCORE = [
+      // 1. Mở đầu (Intro) – Tạo không gian
+      { section: 'intro', left: ['F2', 'C3', 'E3', 'A3'], right: [null, null, null, null], pedalReset: true },
+      { section: 'intro', left: ['E2', 'B2', 'D3', 'G3'], right: [null, null, null, null], pedalReset: true },
+      { section: 'intro', left: ['D2', 'A2', 'C3', 'F3'], right: [null, null, null, null], pedalReset: true },
+      { section: 'intro', left: ['C2', 'G2', 'B2', 'E3'], right: ['G4', 'B4', 'E5', null], pedalReset: true },
+
+      // 2. Đoạn A (lần 1) – Lời tự sự đầu tiên
+      { section: 'A1', left: ['F2', 'C3', 'F3', 'G3'], right: ['A4', 'B4', 'C5', 'E5'], pedalReset: true },
+      { section: 'A1', left: ['E2', 'B2', 'E3', 'G3'], right: ['D5', null, 'B4', 'G4'], pedalReset: true },
+      { section: 'A1', left: ['D2', 'A2', 'D3', 'F3'], right: ['A4', 'B4', 'C5', 'A4'], pedalReset: true },
+      { section: 'A1', left: ['C2', 'G2', 'C3', 'E3'], right: ['G4', null, null, null], pedalReset: true },
+
+      // 2. Đoạn A (lần 2) – Kết bằng E7 chuyển tiếp day dứt
+      { section: 'A2', left: ['F2', 'C3', 'F3', 'G3'], right: ['A4', 'B4', 'C5', 'E5'], pedalReset: true },
+      { section: 'A2', left: ['E2', 'B2', 'E3', 'G3'], right: ['D5', null, 'B4', 'G4'], pedalReset: true },
+      { section: 'A2', left: ['D2', 'A2', 'D3', 'F3'], right: ['A4', 'B4', 'C5', 'A4'], pedalReset: true },
+      { section: 'A2', left: ['E2', 'B2', 'D3', 'Gs3'], right: ['E4', 'Gs4', 'B4', 'D5'], pedalReset: true },
+
+      // 3. Đoạn B (Cao trào nhẹ) – Nỗi nhớ
+      { section: 'B', left: ['A1', 'E2', 'B2', 'C3'], right: ['E5', null, 'D5', 'C5'], pedalReset: true },
+      { section: 'B', left: ['F2', 'C3', 'G3', 'A3'], right: ['B4', 'C5', 'A4', null], pedalReset: true },
+      { section: 'B', left: ['D2', 'A2', 'E3', 'F3'], right: ['G4', 'A4', 'F4', null], pedalReset: true },
+      { section: 'B', left: ['G1', 'D2', 'B2', 'E3'], right: ['D4', 'E4', 'G4', 'B4'], pedalReset: true },
+      { section: 'B', left: ['F2', 'C3', 'E3', 'A3'], right: ['C5', null, 'B4', 'A4'], pedalReset: true },
+      { section: 'B', left: ['E2', 'B2', 'D3', 'G3'], right: ['B4', null, 'A4', 'G4'], pedalReset: true },
+      { section: 'B', left: ['D2', 'A2', 'C3', 'F3'], right: ['A4', null, 'G4', 'F4'], pedalReset: true },
+      { section: 'B', left: ['E2', 'B2', 'E3', null], right: ['A4', null, 'Gs4', null], pedalReset: true, dim: true },
+
+      // 4. Kết bài (Outro) – Lắng lại (ritardando)
+      { section: 'outro', left: ['F2', 'C3', 'E3', 'A3'], right: ['C5', 'B4', 'A4', 'G4'], pedalReset: true, slow: 1.15 },
+      { section: 'outro', left: ['E2', 'B2', 'D3', 'G3'], right: ['G4', null, 'E4', null], pedalReset: true, slow: 1.25 },
+      { section: 'outro', left: ['A1', 'E2', 'B2', 'C3'], right: [['E4', 'B4', 'C5'], null, null, null], pedalReset: true, slow: 1.45, finalChord: true },
+    ];
+
+    function ensureAudioGraph() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (!musicFilter || !musicMasterGain || !musicDelay) {
+        // Lowpass filter giúp tiếng piano mềm, sâu, bớt chói
+        musicFilter = audioCtx.createBiquadFilter();
+        musicFilter.type = 'lowpass';
+        musicFilter.frequency.setValueAtTime(1450, audioCtx.currentTime);
+        musicFilter.Q.setValueAtTime(0.55, audioCtx.currentTime);
+
+        // Echo/pedal vang nhẹ kiểu phòng thu
+        musicDelay = audioCtx.createDelay(1.2);
+        musicDelay.delayTime.setValueAtTime(0.42, audioCtx.currentTime);
+
+        musicFeedback = audioCtx.createGain();
+        musicFeedback.gain.setValueAtTime(0.26, audioCtx.currentTime);
+
+        const wetGain = audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+
+        musicMasterGain = audioCtx.createGain();
+        musicMasterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+
+        musicFilter.connect(musicMasterGain);
+        musicFilter.connect(musicDelay);
+        musicDelay.connect(musicFeedback);
+        musicFeedback.connect(musicDelay);
+        musicDelay.connect(wetGain);
+        wetGain.connect(musicMasterGain);
+        musicMasterGain.connect(audioCtx.destination);
+      }
+    }
+
+    function playTone(freq, duration, volume, type = 'sine', attack = 0.08, detune = 0, usePedal = true) {
+      if (!audioCtx || !audioOn) return;
+      ensureAudioGraph();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const overGain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (detune) osc.detune.setValueAtTime(detune, now);
+
+      // Hòa âm bội nhẹ để tiếng giống đàn dây/piano hơn
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * 2, now);
+      overGain.gain.setValueAtTime(0.0001, now);
+      overGain.gain.exponentialRampToValueAtTime(volume * 0.16, now + attack * 1.4);
+      overGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.72);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      const targetNode = usePedal ? musicFilter : musicMasterGain;
+      osc.connect(gain);
+      overtone.connect(overGain);
+      gain.connect(targetNode);
+      overGain.connect(targetNode);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + duration + 0.08);
+      overtone.stop(now + duration + 0.08);
+    }
+
+    function playMusicStep() {
+      if (!audioCtx || !audioOn) return;
+      ensureAudioGraph();
+
+      const totalBeats = RAIN_ON_OLD_KEYS_SCORE.length * 4;
+      const pos = audioStep % totalBeats;
+      const barIndex = Math.floor(pos / 4);
+      const beatIndex = pos % 4;
+      const bar = RAIN_ON_OLD_KEYS_SCORE[barIndex];
+
+      // Nhả và đạp lại pedal ở đầu mỗi ô nhịp (trừ hợp âm kết giữ vang)
+      if (beatIndex === 0 && bar.pedalReset && musicFeedback) {
+        const now = audioCtx.currentTime;
+        const targetFb = bar.finalChord ? 0.36 : 0.24;
+        musicFeedback.gain.cancelScheduledValues(now);
+        musicFeedback.gain.setValueAtTime(0.04, now);
+        musicFeedback.gain.exponentialRampToValueAtTime(targetFb, now + 0.14);
+      }
+
+      // Điều chỉnh độ mở bộ lọc theo từng đoạn
+      const cutoff =
+        bar.section === 'intro' ? 1150 :
+        bar.section === 'B' ? 1580 :
+        bar.section === 'outro' ? 920 : 1380;
+      musicFilter.frequency.setTargetAtTime(cutoff, audioCtx.currentTime, 0.25);
+
+      // Tay trái: rải đều 4 phách, hơi chững nhẹ ở hợp âm kết Am(add9)
+      const leftNote = bar.left[beatIndex];
+      if (leftNote && NOTE_HZ[leftNote]) {
+        const delayMs = bar.finalChord ? beatIndex * 130 : 0;
+        const baseVol = bar.finalChord ? 0.024 : bar.dim ? 0.02 : 0.028;
+        setTimeout(() => {
+          if (!audioOn) return;
+          playTone(NOTE_HZ[leftNote], bar.finalChord ? 5.6 : 2.2, baseVol, 'sine', 0.06, -1.5, true);
+        }, delayMs);
+      }
+
+      // Tay phải: nốt đơn hoặc hợp âm bấm cùng lúc ( )
+      const rightNote = bar.right[beatIndex];
+      if (rightNote) {
+        const notesArr = Array.isArray(rightNote) ? rightNote : [rightNote];
+        const vol = bar.finalChord ? 0.022 : bar.dim ? 0.017 : 0.026;
+        const dur = bar.finalChord ? 6.2 : beatIndex === 0 && bar.section === 'A1' && barIndex === 7 ? 4.4 : 1.95;
+        notesArr.forEach((n, idx) => {
+          const hz = NOTE_HZ[n];
+          if (!hz) return;
+          // Rubato nhẹ: chững nửa nhịp ở cuối câu trước khi vào đoạn mới
+          const rubatoOffset = (beatIndex === 0 && (barIndex === 12 || barIndex === 20)) ? 140 : idx * 18;
+          setTimeout(() => {
+            if (!audioOn) return;
+            playTone(hz, dur, vol, 'triangle', 0.04, idx * 2, true);
+          }, rubatoOffset);
+        });
+      }
+
+      audioStep++;
+
+      // Ritardando ở Outro (~65 BPM chuẩn = 923ms/phách)
+      if (audioTimer) {
+        clearInterval(audioTimer);
+        const factor = bar.slow || 1;
+        const nextInterval = Math.round(923 * factor);
+        audioTimer = setInterval(playMusicStep, nextInterval);
+      }
+    }
+
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.querySelectorAll('.audio-icon').forEach(el => el.textContent = audioOn ? '🔊' : '🔇');
+      document.querySelectorAll('.audio-label').forEach(el => el.textContent = audioOn ? 'Âm thanh: Bật' : 'Âm thanh: Tắt');
+      if (audioOn) {
+        ensureAudioGraph();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        audioStep = 0;
+        playMusicStep();
+        audioTimer = setInterval(playMusicStep, 923);
+      } else if (audioTimer) {
+        clearInterval(audioTimer);
+        audioTimer = null;
+      }
+    }
+
+    /* -------------------------------------------------------------------
+     * 3. 30-SCENE ANIME 3D FANTASY CINEMATIC
+     * ------------------------------------------------------------------- */
+    const SCENES = [
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Chạng Vạng Bên Dòng Sông', sub: 'Khi ngày khép lại bằng sắc xanh thẫm và tím biếc, mặt nước giữ hộ ta những điều chưa kịp gọi tên.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Rừng Cổ Thụ & Đom Đóm', sub: 'Từng đốm sáng khẽ rung trên vỏ rêu già, như những ký ức chỉ chờ một nhịp thở dịu dàng để thức giấc.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Hai Hành Trình, Một Điểm Chạm', sub: 'Họ bước cạnh nhau dọc bờ sông, mang theo những khoảng lặng riêng nhưng vẫn chọn giữ lấy bàn tay ấm.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Dừng Lại Bên Cây Cổ Thụ', sub: 'Gió đi ngang qua tán lá, không hỏi han gì cả — chỉ khẽ làm rơi xuống vài tia sáng như lời chào.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Con Đường Ánh Sáng', sub: 'Những chiếc lá vàng nối nhau thành một vệt dẫn lối, như thể ngay cả sự chênh vênh cũng có hướng đi.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Cây Cầu Ký Ức', sub: 'Mỗi bước chân chạm lên đá cổ là một lần pha lê ngân lên, soi bóng những tháng ngày từng đi qua.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Mặt Nước Hóa Ngân Hà', sub: 'Bờ sông tan vào dải sao trôi, mở ra một khoảng trời rộng hơn cả những lo âu thường nhật.' },
+      { act: 'Hồi I · Dòng sông của những điều chưa nói', title: 'Cánh Cổng Vũ Trụ', sub: 'Bước qua vầng sáng ấy, nỗi buồn không biến mất ngay — nhưng được đặt vào một khung cảnh đủ bao dung.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Hành Tinh Cảm Xúc', sub: 'Giữa ngân hà có tinh cầu rực rỡ niềm vui, có vùng tím lặng lẽ, và có những vệt hồng nhắc ta còn hy vọng.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Dòng Thời Gian Đảo Ngược', sub: 'Khi những vì sao quay ngược chiều, ta nhận ra có những vết xước bắt đầu từ rất lâu trước khi ta kịp hiểu.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Ký Ức 1 – Không Được Thấu Hiểu', sub: 'Giữa bao tiếng cười xung quanh, có những câu nói dội lại xa xăm như thể cách nhau một lớp kính mỏng.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Ký Ức 2 – Áp Lực Vô Hình', sub: 'Bên ô cửa sáng đèn, trang vở còn dang dở nặng hơn cả những kỳ vọng không ai viết thành lời.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Ký Ức 3 – Điều Chưa Thành Lời', sub: 'Con chữ hiện lên rồi lại xóa đi; đôi khi ta im lặng không phải vì hờ hững, mà vì sợ làm phiền.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Ký Ức 4 – Ngày Nặng Nề', sub: 'Cúi đầu giữa khoảng không rộng lớn, ta mới thấy đôi vai nhỏ đã gồng mình qua nhiều mùa mưa đến thế.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Sự Im Lặng Đồng Hành', sub: 'Một người ngồi xuống, người kia xích lại gần — không cần lời giải thích, chỉ cần ở đó.' },
+      { act: 'Hồi II · Vũ trụ ký ức & 4 lát cắt', title: 'Câu Hỏi Chạm Trái Tim', sub: '“Có lẽ ta không cần phải tự gánh trọn vẹn mọi cơn bão một mình mới được gọi là mạnh mẽ.”' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Đốm Sáng Vàng Kim', sub: 'Từ cuối chân trời sương tím, một hạt lửa nhỏ tách ra, kiên nhẫn tìm đường về phía hai bóng người.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Ngôi Sao Nhỏ 3D', sub: 'Ánh vàng champagne khẽ tỏa, mang theo sự dịu dàng của một người bạn không đến để sửa chữa ai.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: '“Chào hai bạn!”', sub: '“Tối thật đấy nhỉ… nhưng mình ở đây rồi, ta bắt đầu từ những điều nhỏ xíu cũng được.”' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Vung Đũa Phép', sub: 'Đầu pha lê khẽ chạm gió; màn sương không bị xua đuổi thô bạo, chỉ từ từ nhường chỗ cho nắng ấm.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Hoa & Suối Ánh Sáng', sub: 'Những nụ sáng nở dọc lối đi, nối các hòn đảo ký ức bằng nhịp cầu mong manh mà bền bỉ.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Ánh Mắt Ngẩng Cao', sub: 'Trong đôi mắt còn vương chút ướt át, ánh sao phản chiếu lại một niềm tin vừa kịp nảy mầm.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Lời Mời Đồng Hành', sub: 'Bàn tay chìa ra như một lời hứa khẽ: đi chậm lại cũng được, miễn là ta còn đi.' },
+      { act: 'Hồi III · Ngôi Sao Nhỏ & Phép màu lắng nghe', title: 'Thế Giới Hồi Sinh', sub: 'Cực quang và sắc ấm lan khắp bầu trời, trả lại cho những ngày cũ một dư vị bớt đắng cay.' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'Hội Tụ Ánh Sáng', sub: 'Sapphire, violet, magenta và vàng kim quyện vào nhau, như muôn nhịp tim tìm thấy cùng một tần số.' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'CHẠM YÊU THƯƠNG', sub: 'Nơi ngôi sao, hai bàn tay và trái tim gặp nhau — để sự đồng cảm có hình hài rõ rệt.' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'Ánh Sáng Dịu Dàng', sub: '“Đôi khi, chỉ cần một tia sáng nhỏ thôi cũng đủ làm một ngày dài bớt lạnh.”' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'Chào Mừng Đến Với CHẠM', sub: 'Một bến đỗ nhỏ để bạn đặt xuống những điều chưa nói, và được lắng nghe bằng trọn sự trân trọng.' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'Xứng Đáng Được Lắng Nghe', sub: 'Bạn không cần một câu chuyện thật trọn vẹn hay rực rỡ mới có quyền được ai đó ngồi cạnh.' },
+      { act: 'Hồi IV · Vòng tròn ma thuật & CTA', title: 'Khởi Đầu Hành Trình', sub: 'Cánh cửa đã mở — bước vào CHẠM để tìm một nhịp lắng nghe dịu dàng hơn cho riêng bạn.' }
+    ];
+
+    const cCanvas = document.getElementById('cinematicCanvas');
+    const cctx = cCanvas.getContext('2d');
+    let currentScene = 0;
+    let sceneElapsed = 0;
+    const SCENE_DURATION = 2600;
+    let isPlaying = true;
+    let lastTs = performance.now();
+
+    function resizeCinematic() {
+      const parent = cCanvas.parentElement;
+      if (!parent) return;
+      cCanvas.width = parent.clientWidth || window.innerWidth;
+      cCanvas.height = parent.clientHeight || window.innerHeight;
+    }
+
+    function updateSceneUI() {
+      const s = SCENES[currentScene];
+      document.getElementById('cinemaActLabel').textContent = s.act;
+      document.getElementById('cinemaSceneBadge').textContent = `Hoạt cảnh ${currentScene + 1} / 30`;
+      document.getElementById('cinemaSceneTitle').textContent = s.title;
+      document.getElementById('cinemaSceneSubtitle').textContent = s.sub;
+      document.getElementById('cinemaCurrentNum').textContent = `${String(currentScene + 1).padStart(2, '0')}/30`;
+      document.getElementById('cinemaScrubber').value = currentScene + 1;
+      document.getElementById('cinemaFinalCTA').classList.toggle('hidden', currentScene !== 29);
+    }
+
+    function goToScene(idx) {
+      currentScene = Math.max(0, Math.min(29, idx));
+      sceneElapsed = 0;
+      updateSceneUI();
+    }
+    function nextScene() { goToScene(currentScene + 1); }
+    function prevScene() { goToScene(currentScene - 1); }
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      document.getElementById('cinemaPlayBtn').textContent = isPlaying ? '⏸ Tạm dừng' : '▶ Tiếp tục';
+    }
+    function skipCinematic() {
+      isPlaying = false;
+      document.getElementById('cinematicOverlay').classList.add('hidden-cinematic');
+    }
+    function replayCinematic() {
+      goToScene(0);
+      isPlaying = true;
+      document.getElementById('cinemaPlayBtn').textContent = '⏸ Tạm dừng';
+      document.getElementById('cinematicOverlay').classList.remove('hidden-cinematic');
+    }
+
+    document.getElementById('cinemaScrubber').addEventListener('input', (e) => goToScene(parseInt(e.target.value, 10) - 1));
+
+    // Anime Character Drawing Helpers
+    function drawEye(ctx, x, y, r, mood, blink) {
+      ctx.save();
+      ctx.translate(x, y);
+      if (blink) {
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = Math.max(1.4, r * 0.25);
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.8, 0);
+        ctx.quadraticCurveTo(0, r * 0.35, r * 0.8, 0);
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 0.78, r * (mood === 'sad' ? 0.76 : 1), 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(0, -r * 0.12, r * 0.08, 0, 0, r * 0.65);
+      grad.addColorStop(0, mood === 'awe' ? '#fde68a' : '#38bdf8');
+      grad.addColorStop(0.6, '#1d4ed8');
+      grad.addColorStop(1, '#090d1f');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(-r * 0.2, -r * 0.24, r * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#090d1f';
+      ctx.lineWidth = Math.max(1.6, r * 0.28);
+      ctx.beginPath();
+      ctx.arc(0, r * 0.18, r * 0.84, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBoy(ctx, x, y, scale, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      const walk = state === 'walk';
+      const sit = state === 'sit';
+      const mood = state === 'sad' ? 'sad' : state === 'awe' ? 'awe' : 'happy';
+      const swing = walk ? Math.sin(t * 6) : 0;
+      const bob = walk ? -Math.abs(Math.sin(t * 6)) * 4 : Math.sin(t * 2) * 2;
+      const blink = Math.sin(t * 0.9) > 0.965;
+
+      // Scarf
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.moveTo(-6, -12);
+      ctx.quadraticCurveTo(-34, -4 + Math.sin(t * 4) * 8, -50, 10 + Math.cos(t * 3.5) * 6);
+      ctx.lineTo(-44, 16);
+      ctx.quadraticCurveTo(-24, 4, -4, -4);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.translate(0, bob);
+      if (!sit) {
+        [-1, 1].forEach(side => {
+          ctx.save();
+          ctx.translate(side * 6, 12);
+          ctx.rotate(side * swing * 0.42);
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath(); ctx.roundRect(-4.5, 0, 9, 22, 4); ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      const jGrad = ctx.createLinearGradient(-15, -14, 15, 20);
+      jGrad.addColorStop(0, '#2563eb');
+      jGrad.addColorStop(1, '#0f172a');
+      ctx.fillStyle = jGrad;
+      ctx.beginPath();
+      ctx.moveTo(-13, -12); ctx.lineTo(13, -12); ctx.lineTo(18, 20); ctx.lineTo(-18, 20);
+      ctx.closePath(); ctx.fill();
+
+      // Head
+      ctx.translate(0, -30);
+      ctx.rotate(state === 'sad' ? 0.1 : state === 'awe' ? -0.06 : 0);
+      ctx.fillStyle = '#fde6d5';
+      ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.fill();
+      drawEye(ctx, -6.2, 1.5, 4.3, mood, blink);
+      drawEye(ctx, 6.2, 1.5, 4.3, mood, blink);
+
+      // Hair
+      ctx.fillStyle = '#1e3a8a';
+      ctx.beginPath();
+      ctx.arc(0, -5, 17.5, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.lineTo(12, 3); ctx.lineTo(5, -3); ctx.lineTo(0, 4); ctx.lineTo(-6, -3); ctx.lineTo(-13, 3);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawGirl(ctx, x, y, scale, state, t) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      const walk = state === 'walk';
+      const sit = state === 'sit';
+      const mood = state === 'sad' ? 'sad' : state === 'awe' ? 'awe' : 'happy';
+      const swing = walk ? Math.sin(t * 6 + 0.6) : 0;
+      const bob = walk ? -Math.abs(Math.sin(t * 6)) * 3.8 : Math.sin(t * 2.1 + 0.7) * 2;
+      const blink = Math.sin(t * 0.85 + 2) > 0.965;
+
+      // Back hair
+      ctx.fillStyle = '#581c87';
+      ctx.beginPath();
+      ctx.moveTo(-17, -28);
+      ctx.quadraticCurveTo(-24 + Math.sin(t * 3) * 6, 4, -14, 24);
+      ctx.lineTo(14, 24);
+      ctx.quadraticCurveTo(24 + Math.sin(t * 3) * 6, 4, 17, -28);
+      ctx.closePath(); ctx.fill();
+
+      ctx.translate(0, bob);
+      if (!sit) {
+        [-1, 1].forEach(side => {
+          ctx.save();
+          ctx.translate(side * 5.5, 14);
+          ctx.rotate(side * swing * 0.36);
+          ctx.fillStyle = '#fde6d5';
+          ctx.beginPath(); ctx.roundRect(-3.5, 0, 7, 18, 3); ctx.fill();
+          ctx.restore();
+        });
+      }
+
+      const dGrad = ctx.createLinearGradient(0, -14, 0, 24);
+      dGrad.addColorStop(0, '#ec4899');
+      dGrad.addColorStop(1, '#4c1d95');
+      ctx.fillStyle = dGrad;
+      ctx.beginPath();
+      ctx.moveTo(-10, -12); ctx.lineTo(10, -12); ctx.lineTo(21, 23); ctx.lineTo(-21, 23);
+      ctx.closePath(); ctx.fill();
+
+      ctx.translate(0, -30);
+      ctx.rotate(state === 'sad' ? -0.1 : 0);
+      ctx.fillStyle = '#fde6d5';
+      ctx.beginPath(); ctx.arc(0, 0, 15.5, 0, Math.PI * 2); ctx.fill();
+      drawEye(ctx, -6, 1.5, 4.4, mood, blink);
+      drawEye(ctx, 6, 1.5, 4.4, mood, blink);
+
+      ctx.fillStyle = '#3b0764';
+      ctx.beginPath();
+      ctx.arc(0, -5, 17, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.lineTo(11, 2); ctx.lineTo(2, -4); ctx.lineTo(-5, 2); ctx.lineTo(-12, -4);
+      ctx.closePath(); ctx.fill();
+
+      // Gold star hairpin
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(10, -11, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawStarMascot(ctx, x, y, r, t) {
+      ctx.save();
+      ctx.translate(x + Math.cos(t * 1.5) * 10, y + Math.sin(t * 2.6) * 9);
+      const glow = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 2.4);
+      glow.addColorStop(0, 'rgba(254,243,199,0.95)');
+      glow.addColorStop(0.5, 'rgba(251,191,36,0.32)');
+      glow.addColorStop(1, 'rgba(251,191,36,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, r * 2.4, 0, Math.PI * 2); ctx.fill();
+
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = (i * Math.PI) / 5 - Math.PI / 2;
+        const rad = i % 2 === 0 ? r : r * 0.55;
+        const px = Math.cos(ang) * rad;
+        const py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      const g = ctx.createRadialGradient(-r * 0.2, -r * 0.2, 2, 0, 0, r);
+      g.addColorStop(0, '#fffbeb'); g.addColorStop(0.6, '#fbbf24'); g.addColorStop(1, '#b45309');
+      ctx.fillStyle = g; ctx.fill();
+
+      drawEye(ctx, -r * 0.2, -r * 0.04, r * 0.16, 'happy', Math.sin(t * 1.2) > 0.96);
+      drawEye(ctx, r * 0.2, -r * 0.04, r * 0.16, 'happy', Math.sin(t * 1.2) > 0.96);
+
+      // Wand
+      ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(r * 0.45, r * 0.2); ctx.lineTo(r * 1.15, -r * 0.35); ctx.stroke();
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(r * 1.18, -r * 0.38, r * 0.16, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Dữ liệu đàn đom đóm bay lượn (65 đầy đủ, 20 giảm hiệu ứng)
+    const FIREFLIES = Array.from({ length: 65 }, (_, i) => ({
+      bx: (i * 0.173) % 1,
+      by: 0.18 + ((i * 0.291) % 0.68),
+      rx: 18 + (i % 7) * 9,
+      ry: 12 + (i % 5) * 7,
+      spdX: 0.45 + (i % 6) * 0.14,
+      spdY: 0.6 + (i % 5) * 0.16,
+      phase: i * 1.37,
+      size: 2.2 + (i % 4) * 0.85,
+      blinkSpd: 1.8 + (i % 5) * 0.55
+    }));
+
+    // Vẽ dải cực quang nhiều lớp (emerald, violet, magenta)
+    function drawAurora(ctx, w, h, t, intensity = 1) {
+      ctx.save();
+      const ribbons = [
+        { y: h * 0.18, amp: 26, freq: 0.0042, spd: 0.55, c1: 'rgba(16,185,129,0)', c2: `rgba(16,185,129,${0.26 * intensity})`, c3: 'rgba(56,189,248,0)' },
+        { y: h * 0.24, amp: 34, freq: 0.0034, spd: -0.4, c1: 'rgba(124,58,237,0)', c2: `rgba(124,58,237,${0.28 * intensity})`, c3: 'rgba(192,38,211,0)' },
+        { y: h * 0.15, amp: 20, freq: 0.005, spd: 0.72, c1: 'rgba(192,38,211,0)', c2: `rgba(192,38,211,${0.2 * intensity})`, c3: 'rgba(16,185,129,0)' }
+      ];
+      for (const r of ribbons) {
+        const grad = ctx.createLinearGradient(0, r.y - 55, 0, r.y + 75);
+        grad.addColorStop(0, r.c1);
+        grad.addColorStop(0.5, r.c2);
+        grad.addColorStop(1, r.c3);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, r.y + 80);
+        for (let x = 0; x <= w; x += 28) {
+          const wave = Math.sin(x * r.freq + t * r.spd) * r.amp + Math.cos(x * r.freq * 1.7 - t * 0.35) * (r.amp * 0.4);
+          ctx.lineTo(x, r.y + wave);
+        }
+        ctx.lineTo(w, r.y + 80);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Vẽ sao băng định kỳ có đuôi phát sáng
+    function drawShootingStars(ctx, w, h, t) {
+      if (reducedEffects) return;
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const cycle = (t * 0.28 + i * 0.37) % 1;
+        if (cycle > 0.35) continue;
+        const p = cycle / 0.35;
+        const startX = w * (0.18 + i * 0.31);
+        const startY = h * (0.04 + (i % 2) * 0.08);
+        const headX = startX + p * w * 0.28;
+        const headY = startY + p * h * 0.22;
+        const tailLen = 95;
+        const tailX = headX - tailLen;
+        const tailY = headY - tailLen * 0.78;
+        const alpha = Math.sin(p * Math.PI);
+        const g = ctx.createLinearGradient(headX, headY, tailX, tailY);
+        g.addColorStop(0, `rgba(255,243,196,${alpha})`);
+        g.addColorStop(0.35, `rgba(56,189,248,${alpha * 0.65})`);
+        g.addColorStop(1, 'rgba(56,189,248,0)');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(headX, headY);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+        ctx.beginPath();
+        ctx.arc(headX, headY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Vẽ cây cổ thụ khổng lồ với bộ rễ uốn lượn ôm bờ sông
+    function drawAncientTree(ctx, x, y, scale, t, side = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale * side, scale);
+      ctx.fillStyle = '#090f24';
+      // Thân cây & rễ uốn lượn
+      ctx.beginPath();
+      ctx.moveTo(-26, 20);
+      ctx.quadraticCurveTo(-55, 45, -82, 58);
+      ctx.quadraticCurveTo(-40, 48, -14, 34);
+      ctx.quadraticCurveTo(0, 52, 22, 60);
+      ctx.quadraticCurveTo(10, 38, 22, 20);
+      ctx.quadraticCurveTo(14, -40, 26, -110);
+      ctx.quadraticCurveTo(60, -145, 92, -165);
+      ctx.quadraticCurveTo(44, -148, 12, -125);
+      ctx.quadraticCurveTo(-18, -155, -75, -172);
+      ctx.quadraticCurveTo(-30, -135, -18, -95);
+      ctx.quadraticCurveTo(-22, -30, -26, 20);
+      ctx.closePath();
+      ctx.fill();
+
+      // Tán lá đung đưa nhẹ
+      const sway = Math.sin(t * 1.1) * 5;
+      const leaves = [
+        { cx: -20 + sway, cy: -158, r: 58, c: 'rgba(16,185,129,0.22)' },
+        { cx: 38 + sway * 0.8, cy: -152, r: 48, c: 'rgba(56,189,248,0.18)' },
+        { cx: 5 + sway * 0.6, cy: -185, r: 44, c: 'rgba(124,58,237,0.22)' }
+      ];
+      for (const l of leaves) {
+        ctx.fillStyle = l.c;
+        ctx.beginPath();
+        ctx.arc(l.cx, l.cy, l.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Đốm ký ức phát sáng trên thân cây
+      for (let i = 0; i < 6; i++) {
+        const a = 0.35 + 0.55 * Math.abs(Math.sin(t * 1.8 + i * 1.3));
+        ctx.fillStyle = `rgba(255,215,106,${a})`;
+        ctx.beginPath();
+        ctx.arc(-8 + (i % 3) * 10, -15 - i * 18, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Vẽ đàn đom đóm bay rõ với vệt đuôi mờ + quầng sáng vàng kim #ffd76a & champagne #fff3c4
+    function drawFireflies(ctx, w, h, t, act) {
+      const count = reducedEffects ? 20 : 65;
+      ctx.save();
+      for (let i = 0; i < count; i++) {
+        const f = FIREFLIES[i];
+        const curX = f.bx * w + Math.sin(t * f.spdX + f.phase) * f.rx;
+        const curY = f.by * h + Math.cos(t * f.spdY + f.phase * 1.3) * f.ry;
+        const prevX = f.bx * w + Math.sin((t - 0.16) * f.spdX + f.phase) * f.rx;
+        const prevY = f.by * h + Math.cos((t - 0.16) * f.spdY + f.phase * 1.3) * f.ry;
+        const blink = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * f.blinkSpd + f.phase));
+
+        // Vệt đuôi mờ ngắn
+        const tg = ctx.createLinearGradient(curX, curY, prevX, prevY);
+        tg.addColorStop(0, `rgba(255,243,196,${blink * 0.72})`);
+        tg.addColorStop(1, 'rgba(255,215,106,0)');
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = f.size * 0.9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(curX, curY);
+        ctx.lineTo(prevX, prevY);
+        ctx.stroke();
+
+        // Quầng sáng vàng kim + champagne
+        const bloomR = f.size * (act === 3 ? 5.2 : 4.4);
+        const bg = ctx.createRadialGradient(curX, curY, 0.3, curX, curY, bloomR);
+        bg.addColorStop(0, `rgba(255,255,255,${blink})`);
+        bg.addColorStop(0.28, `rgba(255,243,196,${blink * 0.85})`);
+        bg.addColorStop(0.58, `rgba(255,215,106,${blink * 0.42})`);
+        bg.addColorStop(1, 'rgba(255,215,106,0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(curX, curY, bloomR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawGlowingFlowers(ctx, w, h, t) {
+      ctx.save();
+      for (let i = 0; i < 18; i++) {
+        const fx = ((i * 0.061 + 0.03) % 1) * w;
+        const fy = h * (0.68 + (i % 3) * 0.06);
+        const pulse = 0.65 + 0.35 * Math.sin(t * 2.2 + i);
+        const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, 12 * pulse);
+        fg.addColorStop(0, '#fff3c4');
+        fg.addColorStop(0.45, i % 2 === 0 ? 'rgba(251,191,36,0.55)' : 'rgba(56,189,248,0.5)');
+        fg.addColorStop(1, 'rgba(251,191,36,0)');
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 12 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function renderCinematic(ts) {
+      const dt = ts - lastTs;
+      lastTs = ts;
+      const overlay = document.getElementById('cinematicOverlay');
+      if (!overlay.classList.contains('hidden-cinematic')) {
+        if (isPlaying && currentScene < 29) {
+          sceneElapsed += reducedEffects ? dt * 1.6 : dt;
+          if (sceneElapsed >= SCENE_DURATION) {
+            sceneElapsed = 0;
+            currentScene++;
+            updateSceneUI();
+          }
+        }
+        const w = cCanvas.width;
+        const h = cCanvas.height;
+        const t = ts * 0.001;
+        const act = currentScene < 8 ? 1 : currentScene < 16 ? 2 : currentScene < 24 ? 3 : 4;
+        const progress = Math.min(1, sceneElapsed / SCENE_DURATION);
+
+        const sky = cctx.createLinearGradient(0, 0, 0, h);
+        if (act === 1) { sky.addColorStop(0, '#050a18'); sky.addColorStop(0.55, '#1e1b4b'); sky.addColorStop(1, '#0b1b3a'); }
+        else if (act === 2) { sky.addColorStop(0, '#050a18'); sky.addColorStop(0.6, '#2e1065'); sky.addColorStop(1, '#0f172a'); }
+        else if (act === 3) { sky.addColorStop(0, '#0b1b3a'); sky.addColorStop(0.55, '#581c87'); sky.addColorStop(1, '#86198f'); }
+        else { sky.addColorStop(0, '#050a18'); sky.addColorStop(0.5, '#4c1d95'); sky.addColorStop(1, '#0b1b3a'); }
+        cctx.fillStyle = sky; cctx.fillRect(0, 0, w, h);
+
+        // Cực quang & sao băng
+        drawAurora(cctx, w, h, t, act === 2 ? 0.85 : 1);
+        drawShootingStars(cctx, w, h, t);
+
+        // Stars
+        for (let i = 0; i < 75; i++) {
+          const sx = ((i * 181 + (act === 2 ? -t * 20 : t * 4)) % w + w) % w;
+          const sy = (i * 89) % (h * 0.72);
+          cctx.fillStyle = i % 3 === 0 ? 'rgba(253,230,138,0.85)' : 'rgba(224,242,254,0.7)';
+          cctx.beginPath(); cctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2); cctx.fill();
+        }
+
+        const scale = Math.max(0.85, Math.min(1.25, w / 920));
+        if (act === 1) {
+          const mx = w * 0.78, my = h * 0.22, mr = Math.min(w, h) * 0.075;
+          cctx.fillStyle = '#fef3c7';
+          cctx.beginPath(); cctx.arc(mx, my, mr, 0, Math.PI * 2); cctx.fill();
+          cctx.fillStyle = 'rgba(56,189,248,0.3)';
+          cctx.fillRect(0, h * 0.63, w, h * 0.37);
+
+          // Ánh trăng phản chiếu gợn sóng trên mặt nước
+          for (let i = 0; i < 10; i++) {
+            const ry = h * (0.65 + i * 0.032);
+            const rw = mr * (1.5 - i * 0.08) + Math.sin(t * 2.4 + i) * 14;
+            cctx.fillStyle = `rgba(254,243,199,${0.26 - i * 0.02})`;
+            cctx.beginPath(); cctx.roundRect(mx - rw * 0.5, ry, rw, 3.5, 2); cctx.fill();
+          }
+
+          // Hai cây cổ thụ khổng lồ với bộ rễ uốn lượn hai bên bờ sông
+          drawAncientTree(cctx, w * 0.1, h * 0.62, scale * 0.9, t, 1);
+          drawAncientTree(cctx, w * 0.91, h * 0.63, scale * 0.85, t, -1);
+
+          if (currentScene >= 5) {
+            // Cầu đá cổ có dây leo phát sáng & pha lê xanh tím
+            cctx.strokeStyle = '#38bdf8'; cctx.lineWidth = 8;
+            cctx.beginPath(); cctx.moveTo(w * 0.18, h * 0.68); cctx.quadraticCurveTo(w * 0.5, h * 0.46, w * 0.84, h * 0.68); cctx.stroke();
+            cctx.strokeStyle = '#a855f7'; cctx.lineWidth = 3;
+            cctx.beginPath(); cctx.moveTo(w * 0.18, h * 0.66); cctx.quadraticCurveTo(w * 0.5, h * 0.44, w * 0.84, h * 0.66); cctx.stroke();
+            for (let i = 1; i <= 5; i++) {
+              const bx = w * (0.22 + i * 0.1);
+              const by = h * (0.66 - Math.sin((i / 6) * Math.PI) * 0.16);
+              cctx.fillStyle = i % 2 === 0 ? '#38bdf8' : '#c084fc';
+              cctx.beginPath(); cctx.arc(bx, by, 4, 0, Math.PI * 2); cctx.fill();
+            }
+          }
+          const wx = w * (0.26 + ((currentScene % 4) * 0.08 + progress * 0.07));
+          drawBoy(cctx, wx, h * 0.6, scale, 'walk', t);
+          drawGirl(cctx, wx + 52 * scale, h * 0.6, scale * 0.96, 'walk', t);
+        } else if (act === 2) {
+          cctx.save(); cctx.translate(w * 0.5, h * 0.35);
+          for (let i = 1; i <= 5; i++) {
+            cctx.strokeStyle = i % 2 ? 'rgba(56,189,248,0.35)' : 'rgba(192,38,211,0.35)';
+            cctx.lineWidth = 2.5;
+            cctx.beginPath(); cctx.arc(0, 0, i * 42, t * (i % 2 ? 1.1 : -1.1), t * (i % 2 ? 1.1 : -1.1) + Math.PI * 1.4); cctx.stroke();
+          }
+          cctx.restore();
+          const mode = currentScene >= 13 ? 'sit' : 'sad';
+          drawBoy(cctx, w * 0.45, h * 0.61, scale, mode, t);
+          drawGirl(cctx, w * 0.55, h * 0.61, scale * 0.96, mode, t);
+        } else if (act === 3) {
+          drawGlowingFlowers(cctx, w, h, t);
+          drawStarMascot(cctx, w * 0.5, h * 0.28, Math.min(w, h) * 0.08, t);
+          drawBoy(cctx, w * 0.43, h * 0.6, scale, currentScene >= 21 ? 'happy' : 'awe', t);
+          drawGirl(cctx, w * 0.57, h * 0.6, scale * 0.96, currentScene >= 21 ? 'happy' : 'awe', t);
+        } else {
+          drawGlowingFlowers(cctx, w, h, t);
+          cctx.save(); cctx.translate(w * 0.5, h * 0.35); cctx.rotate(t * 0.25);
+          cctx.strokeStyle = 'rgba(251,191,36,0.7)'; cctx.lineWidth = 3;
+          cctx.beginPath(); cctx.arc(0, 0, Math.min(w, h) * 0.21, 0, Math.PI * 2); cctx.stroke();
+          cctx.restore();
+          drawStarMascot(cctx, w * 0.5, h * 0.34, Math.min(w, h) * 0.085, t);
+          drawBoy(cctx, w * 0.42, h * 0.61, scale * 0.95, 'happy', t);
+          drawGirl(cctx, w * 0.58, h * 0.61, scale * 0.92, 'happy', t);
+        }
+
+        // Đàn đom đóm bay rõ trên mọi hồi
+        drawFireflies(cctx, w, h, t, act);
+      }
+      requestAnimationFrame(renderCinematic);
+    }
+    resizeCinematic();
+    updateSceneUI();
+    requestAnimationFrame(renderCinematic);
+
+    // Hero Mini Character Canvases
+    function loopHeroChars(ts) {
+      const t = ts * 0.001;
+      const bCtx = document.getElementById('heroBoyCanvas').getContext('2d');
+      const gCtx = document.getElementById('heroGirlCanvas').getContext('2d');
+      const sCtx = document.getElementById('heroStarCanvas').getContext('2d');
+      bCtx.clearRect(0, 0, 96, 96); drawBoy(bCtx, 52, 68, 0.95, 'happy', t);
+      gCtx.clearRect(0, 0, 96, 96); drawGirl(gCtx, 48, 68, 0.95, 'happy', t);
+      sCtx.clearRect(0, 0, 112, 112); drawStarMascot(sCtx, 56, 58, 24, t);
+      requestAnimationFrame(loopHeroChars);
+    }
+    requestAnimationFrame(loopHeroChars);
+
+    /* -------------------------------------------------------------------
+     * 4. MOBILE MENU & SCROLL REVEAL
+     * ------------------------------------------------------------------- */
+    function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
+    function closeMobileMenu() { document.getElementById('mobileMenu').classList.add('hidden'); }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* -------------------------------------------------------------------
+     * 5. COZY CHAT ROOM (LOCAL STORAGE, NO FAKE ONLINE)
+     * ------------------------------------------------------------------- */
+    let activeChat = '';
+    let activeChatValue = '';
+
+    function registerChatWithCompanion(companionValue) {
+      activeChatValue = companionValue;
+      const select = document.getElementById('companionSelect');
+      if (select) {
+        select.value = companionValue;
+      }
+      currentStep = 2;
+      updateWizardUI();
+      const formSection = document.getElementById('gui-gam');
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function goToRegistrationFromModal() {
+      const value = activeChatValue || 'Chưa chọn (Hệ thống điều phối)';
+      closeChatRoom();
+      registerChatWithCompanion(value);
+    }
+
+    function openChatRoom(name, info) {
+      activeChat = name;
+      activeChatValue = `${name} (${info.replace(/^Lớp\s+/i, '')})`;
+      document.getElementById('chatMemberName').textContent = `Góc trò chuyện · ${name}`;
+      document.getElementById('chatMemberInfo').textContent = info;
+      document.getElementById('chatModal').classList.remove('hidden');
+      renderChat();
+    }
+    function closeChatRoom() { document.getElementById('chatModal').classList.add('hidden'); }
+    function clearChatHistory() {
+      if (!activeChat) return;
+      localStorage.removeItem(`cham_chat_${activeChat}`);
+      renderChat();
+    }
+    function renderChat() {
+      const box = document.getElementById('chatMessages');
+      const msgs = JSON.parse(localStorage.getItem(`cham_chat_${activeChat}`) || '[]');
+      const inviteText = `Bạn hãy đăng ký biểu mẫu để trò chuyện cùng mình nhé! (${activeChat || 'CHẠM YÊU THƯƠNG'})`;
+      const list = [{ sender: 'sys', text: inviteText }, ...msgs];
+      box.innerHTML = list.map(m => m.sender === 'user'
+        ? `<div class="flex justify-end"><div class="max-w-[80%] rounded-2xl bg-gold text-midnight font-semibold px-4 py-2 text-sm">${escapeHtml(m.text)}</div></div>`
+        : `<div class="flex justify-start"><div class="max-w-[80%] rounded-2xl bg-white/10 border border-white/15 px-4 py-2 text-sm text-slate-100">${escapeHtml(m.text)}</div></div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    document.getElementById('chatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const v = input.value.trim();
+      if (!v || !activeChat) return;
+      const msgs = JSON.parse(localStorage.getItem(`cham_chat_${activeChat}`) || '[]');
+      msgs.push({ sender: 'user', text: v });
+      localStorage.setItem(`cham_chat_${activeChat}`, JSON.stringify(msgs));
+      input.value = '';
+      renderChat();
+    });
+
+    /* -------------------------------------------------------------------
+     * 6. 8-STEP ENVELOPE WIZARD (FORMSPREE FETCH)
+     * ------------------------------------------------------------------- */
+    const TOPICS = ['Học tập', 'Gia đình', 'Bạn bè', 'Tình cảm', 'Áp lực', 'Cảm xúc', 'Tự tin', 'Khám phá bản thân', 'Tương lai', 'Nghề nghiệp', 'Khó khăn trong cuộc sống', 'Chưa biết', 'Khác'];
+    const SUPPORTS = ['Chỉ cần lắng nghe', 'Góp ý và góc nhìn', 'Cùng tìm hướng giải quyết', 'Hiểu bản thân', 'Định hướng học tập hoặc nghề nghiệp', 'Chưa biết'];
+    const FREE_FORMATS = ['Nhắn tin trực tuyến (Messenger, Zalo, Facebook hoặc TikTok)', 'Gọi điện trực tuyến', 'Chỉ gửi lời chia sẻ'];
+    const PAID_FORMATS = [...FREE_FORMATS, 'Gặp trực tiếp theo lịch được xác nhận', 'Tham gia workshop / hoạt động nhóm'];
+
+    let selectedTopic = 'Học tập';
+    let selectedSupport = 'Chỉ cần lắng nghe';
+    let selectedFormat = 'Nhắn tin trực tuyến';
+    let currentStep = 1;
+    let letterSubmitting = false;
+
+    function renderChips(containerId, items, getter, setter) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => {
+        const active = getter() === item;
+        return `<button type="button" onclick="setChip('${containerId}','${item.replace(/'/g, "\\'")}')" class="px-3 py-2 rounded-xl text-xs font-bold border text-left cursor-pointer ${active ? 'bg-gold text-midnight border-gold' : 'bg-white/5 text-slate-200 border-white/15 hover:bg-white/10'}">${escapeHtml(item)}</button>`;
+      }).join('');
+    }
+    function setChip(id, val) {
+      if (id === 'topicChips') selectedTopic = val;
+      if (id === 'supportChips') selectedSupport = val;
+      if (id === 'formatChips') selectedFormat = val;
+      initChips();
+    }
+    function initChips() {
+      renderChips('topicChips', TOPICS, () => selectedTopic);
+      renderChips('supportChips', SUPPORTS, () => selectedSupport);
+      renderChips('formatChips', isChamSau() ? PAID_FORMATS : FREE_FORMATS, () => selectedFormat);
+    }
+    initChips();
+
+    function isChamSau() {
+      const checked = document.querySelector('input[name="goi_dich_vu"]:checked');
+      return checked && checked.value.includes('CHẠM SÂU');
+    }
+
+    function toggleScheduleStep() {
+      const notice = document.getElementById('scheduleNotice');
+      const d = document.getElementById('scheduleDate');
+      const s = document.getElementById('scheduleSlot');
+      const paid = isChamSau();
+      if (paid) {
+        notice.textContent = 'Bạn chọn GÓI CHẠM SÂU (10.000đ / tối đa 2 giờ). Hãy nhập ngày và khung giờ mong muốn; lịch hẹn chỉ được xác nhận sau khi CHẠM phản hồi.';
+        d.disabled = false; s.disabled = false;
+      } else {
+        d.disabled = true; s.disabled = true;
+        d.value = ''; s.value = '';
+        if (currentStep === 5) currentStep = 6;
+      }
+    }
+
+    function normalizeWizardStep(step) {
+      if (!isChamSau() && step === 5) return 6;
+      return Math.max(1, Math.min(8, step));
+    }
+
+    function updateWizardUI() {
+      currentStep = normalizeWizardStep(currentStep);
+      const bar = document.getElementById('wizardStepsBar');
+      bar.innerHTML = Array.from({ length: 8 }, (_, i) => i + 1).map(n =>
+        `<button type="button" onclick="jumpStep(${n})" class="px-2.5 py-1 rounded-full text-xs font-extrabold cursor-pointer ${n === currentStep ? 'bg-gold text-midnight' : 'bg-white/10 text-slate-300'}">${n}</button>`
+      ).join('');
+      document.querySelectorAll('.wizard-step').forEach(el => {
+        const stepNo = parseInt(el.dataset.step, 10);
+        const hiddenForFree = !isChamSau() && stepNo === 5;
+        el.classList.toggle('hidden', stepNo !== currentStep || hiddenForFree);
+      });
+      document.getElementById('prevStepBtn').disabled = currentStep === 1;
+      document.getElementById('nextStepBtn').classList.toggle('hidden', currentStep === 8);
+      document.getElementById('submitLetterBtn').classList.toggle('hidden', currentStep !== 8);
+      toggleScheduleStep();
+      const availableFormats = isChamSau() ? PAID_FORMATS : FREE_FORMATS;
+      if (!availableFormats.includes(selectedFormat)) selectedFormat = FREE_FORMATS[0];
+      renderChips('formatChips', availableFormats, () => selectedFormat);
+
+      if (currentStep === 8) {
+        const pkg = document.querySelector('input[name="goi_dich_vu"]:checked')?.value || '';
+        const companion = document.getElementById('companionSelect').value;
+        const content = document.getElementById('storyContent').value.trim();
+        const name = document.getElementById('contactName').value.trim();
+        const contact = document.getElementById('contactInfo').value.trim();
+        document.getElementById('letterSummary').innerHTML = `
+          <p><strong>Chủ đề:</strong> ${escapeHtml(selectedTopic)}</p>
+          <p><strong>Hỗ trợ:</strong> ${escapeHtml(selectedSupport)}</p>
+          <p><strong>Người đồng hành:</strong> ${escapeHtml(companion)}</p>
+          <p><strong>Gói:</strong> ${escapeHtml(pkg)}</p>
+          <p><strong>Hình thức đồng hành:</strong> ${escapeHtml(selectedFormat)}</p>
+          ${isChamSau() ? `<p><strong>Ngày mong muốn:</strong> ${escapeHtml(document.getElementById('scheduleDate').value.trim() || '(chưa nhập)')}</p><p><strong>Khung giờ mong muốn:</strong> ${escapeHtml(document.getElementById('scheduleSlot').value.trim() || '(chưa nhập)')}</p>` : ''}
+          <p><strong>Tên:</strong> ${escapeHtml(name || '(chưa nhập)')} · <strong>Ngày sinh:</strong> ${escapeHtml(document.getElementById('contactDob').value.trim() || '(không cung cấp)')}</p>
+          <p><strong>Kênh liên hệ:</strong> ${escapeHtml(document.getElementById('contactMethod').value || '(chưa chọn)')} · <strong>Thông tin:</strong> ${escapeHtml(contact || '(chưa nhập)')}</p>
+          <p><strong>Nội dung:</strong> ${escapeHtml(content || '(chưa nhập)')}</p>
+        `;
+      }
+    }
+
+    function jumpStep(n) { currentStep = normalizeWizardStep(n); updateWizardUI(); }
+    function changeStep(delta) {
+      if (delta > 0 && currentStep === 6 && !document.getElementById('storyContent').value.trim()) {
+        showLetterStatus('error', 'Vui lòng nhập nội dung chia sẻ ở Bước 6 trước khi tiếp tục.');
+        return;
+      }
+      if (delta > 0 && currentStep === 7) {
+        if (!document.getElementById('contactName').value.trim() || !document.getElementById('contactDob').value.trim() || !document.getElementById('contactInfo').value.trim() || !document.getElementById('contactMethod').value) {
+          showLetterStatus('error', 'Vui lòng nhập Tên, ngày sinh, chọn kênh liên hệ và điền thông tin liên hệ ở Bước 7.');
+          return;
+        }
+      }
+      document.getElementById('letterStatus').classList.add('hidden');
+      currentStep = normalizeWizardStep(currentStep + delta);
+      updateWizardUI();
+    }
+
+    function selectPackageAndScroll(pkg) {
+      const radios = document.querySelectorAll('input[name="goi_dich_vu"]');
+      radios.forEach(r => { if (pkg === 'CHAM_SAU' ? r.value.includes('CHẠM SÂU') : r.value.includes('CHẠM NHẸ')) r.checked = true; });
+      currentStep = 3;
+      updateWizardUI();
+      document.getElementById('gui-gam').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showLetterStatus(type, msg) {
+      const el = document.getElementById('letterStatus');
+      el.className = `mt-5 rounded-2xl px-4 py-3.5 text-sm whitespace-pre-line ${type === 'ok' ? 'bg-emeraldglow/20 border border-emeraldglow/50 text-emerald-100' : 'bg-rose-500/20 border border-rose-400/50 text-rose-100'}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    document.getElementById('letterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (letterSubmitting) return;
+      if (!document.getElementById('consentCheck').checked) {
+        showLetterStatus('error', 'Vui lòng tích chọn đồng ý xử lý dữ liệu ở Bước 8 trước khi gửi.');
+        return;
+      }
+      const content = document.getElementById('storyContent').value.trim();
+      const name = document.getElementById('contactName').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      if (!content || !name || !document.getElementById('contactDob').value.trim() || !contact || !document.getElementById('contactMethod').value) {
+        showLetterStatus('error', 'Vui lòng kiểm tra nội dung chia sẻ, tên, ngày sinh, kênh liên hệ và thông tin liên hệ.');
+        return;
+      }
+
+      letterSubmitting = true;
+      const btn = document.getElementById('submitLetterBtn');
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi phong thư...';
+
+      const fd = new FormData(e.target);
+      fd.set('chu_de_chia_se', selectedTopic);
+      fd.set('mong_muon_ho_tro', selectedSupport);
+      fd.set('hinh_thuc_dong_hanh', selectedFormat);
+      if (isChamSau()) {
+        const requestedDate = document.getElementById('scheduleDate').value.trim();
+        const requestedTime = document.getElementById('scheduleSlot').value.trim();
+        if (!requestedDate || !requestedTime) {
+          letterSubmitting = false;
+          currentStep = 5;
+          updateWizardUI();
+          showLetterStatus('error', 'Với gói CHẠM SÂU, bạn vui lòng nhập ngày và khung giờ mong muốn.');
+          return;
+        }
+        fd.set('ngay_mong_muon', requestedDate);
+        fd.set('khung_gio_mong_muon', requestedTime);
+      } else {
+        fd.delete('ngay_mong_muon');
+        fd.delete('khung_gio_mong_muon');
+      }
+
+      try {
+        const res = await fetch(e.target.action, {
+          method: 'POST',
+          body: fd,
+          headers: { 'Accept': 'application/json' }
+        });
+        const responseText = await res.text();
+        let result = null;
+        try { result = responseText ? JSON.parse(responseText) : null; } catch (_) {}
+
+        if (!res.ok) {
+          const details = result?.errors?.map(item => item.message).filter(Boolean).join(' ');
+          throw new Error(details || result?.error || `Máy chủ phản hồi mã ${res.status}.`);
+        }
+
+        showLetterStatus('ok', 'Phong thư của bạn đã được Formspree tiếp nhận!\nCảm ơn bạn đã tin tưởng và chia sẻ. CHẠM sẽ xem xét yêu cầu và phản hồi qua kênh liên hệ bạn đã cung cấp nhé!');
+        e.target.reset();
+        currentStep = 1;
+        updateWizardUI();
+      } catch (err) {
+        const detail = err && err.message ? err.message : 'Không kết nối được máy chủ gửi biểu mẫu.';
+        showLetterStatus('error', `Phong thư chưa gửi được: ${detail}\n\nThông tin bạn đã nhập vẫn được giữ lại. Bạn hãy thử lại sau khi kiểm tra kết nối mạng; nếu lỗi vẫn tiếp diễn, hãy gửi mình ảnh chụp thông báo lỗi để mình xác định đúng nguyên nhân.`);
+      } finally {
+        letterSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = 'Gửi phong thư đến CHẠM';
+      }
+    });
+    updateWizardUI();
+
+    /* Reusable Formspree helper for Design, Workshop, Collaborator */
+    function bindSimpleFormspree(formId, statusId, successMsg) {
+      const form = document.getElementById(formId);
+      const status = document.getElementById(statusId);
+      if (!form || !status) return;
+      let busy = false;
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+        busy = true;
+        const btn = form.querySelector('button[type="submit"]');
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Đang gửi...';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+          if (!res.ok) throw new Error('Lỗi phản hồi từ Formspree');
+          status.className = 'text-xs text-emerald-300 font-bold';
+          status.textContent = successMsg;
+          form.reset();
+        } catch (err) {
+          status.className = 'text-xs text-rose-300 font-bold';
+          status.textContent = `Gửi thất bại: ${err.message}. Vui lòng giữ nội dung và thử lại.`;
+        } finally {
+          busy = false;
+          btn.disabled = false;
+          btn.textContent = oldText;
+        }
+      });
+    }
+    bindSimpleFormspree('customDesignForm', 'designStatus', 'Đã ghi nhận yêu cầu thiết kế (4.000đ) ở trạng thái chờ xác nhận.');
+    bindSimpleFormspree('workshopForm', 'workshopStatus', 'Đã gửi đăng ký quan tâm Workshop qua Formspree.');
+    bindSimpleFormspree('collabForm', 'collabStatus', 'Đã gửi đăng ký cộng tác viên qua Formspree.');
+
+    /* -------------------------------------------------------------------
+     * 7. GÓC HIỂU MÌNH & JOURNAL
+     * ------------------------------------------------------------------- */
+    const HM_CATS = ['Hiểu về cảm xúc', 'Khám phá bản thân', 'Tình bạn và giao tiếp', 'Học tập và áp lực', 'Ước mơ và định hướng nghề nghiệp', 'Kỹ năng sống'];
+    const REFLECTIONS = {
+      'Hiểu về cảm xúc': 'Cảm xúc nào đang ghé thăm bạn nhiều nhất tuần này?',
+      'Khám phá bản thân': 'Điều gì khiến bạn thấy mình là chính mình nhất?',
+      'Tình bạn và giao tiếp': 'Bạn có đang ngại nói “mình cần nghỉ” với bạn bè không?',
+      'Học tập và áp lực': 'Một mục tiêu nhỏ nhất bạn có thể hoàn thành hôm nay là gì?',
+      'Ước mơ và định hướng nghề nghiệp': 'Môi trường làm việc nào khiến bạn thấy tò mò?',
+      'Kỹ năng sống': 'Khi căng thẳng, bạn thường thở chậm lại bằng cách nào?'
+    };
+    const CARDS = [
+      '“Bạn không cần phải có một câu chuyện hoàn hảo mới xứng đáng được lắng nghe.”',
+      '“Nghỉ ngơi không phải là lùi bước, mà là nạp lại ánh sáng.”',
+      '“Mỗi cảm xúc đều có lý do để xuất hiện.”'
+    ];
+    let cardIdx = 0;
+
+    document.getElementById('hieuMinhCats').innerHTML = HM_CATS.map((c, i) =>
+      `<button type="button" onclick="selectHmCat('${c.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${i === 0 ? 'bg-electric text-midnight border-electric' : 'bg-white/5 text-slate-200 border-white/15'}">${c}</button>`
+    ).join('');
+    function selectHmCat(cat) {
+      document.getElementById('reflectionQuestion').textContent = REFLECTIONS[cat];
+      document.querySelectorAll('#hieuMinhCats button').forEach(b => {
+        const active = b.textContent === cat;
+        b.className = `px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${active ? 'bg-electric text-midnight border-electric' : 'bg-white/5 text-slate-200 border-white/15'}`;
+      });
+    }
+    function shuffleMessageCard() {
+      cardIdx = (cardIdx + 1) % CARDS.length;
+      document.getElementById('dailyMessageCard').textContent = CARDS[cardIdx];
+    }
+    function showQuizResult(choice, msg) {
+      const box = document.getElementById('quizResultBox');
+      box.textContent = `${choice} → ${msg} (Chỉ mang tính tham khảo).`;
+      box.classList.remove('hidden');
+    }
+    function renderJournal() {
+      const list = JSON.parse(localStorage.getItem('cham_journal') || '[]');
+      document.getElementById('journalList').innerHTML = list.map(item => `<div class="rounded-lg bg-white/5 px-3 py-2 text-slate-200">${escapeHtml(item)}</div>`).join('');
+    }
+    function saveJournalEntry() {
+      const inp = document.getElementById('journalInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      const list = JSON.parse(localStorage.getItem('cham_journal') || '[]');
+      list.unshift(v);
+      localStorage.setItem('cham_journal', JSON.stringify(list.slice(0, 20)));
+      inp.value = '';
+      renderJournal();
+    }
+    renderJournal();
+
+    /* -------------------------------------------------------------------
+     * 8. COLORING CANVAS (WHITE BG, PALETTE, PNG EXPORT) & GIFTS
+     * ------------------------------------------------------------------- */
+    const colCanvas = document.getElementById('coloringCanvas');
+    const colCtx = colCanvas.getContext('2d');
+    const PALETTE = ['#fbbf24', '#f97316', '#ec4899', '#8b5cf6', '#38bdf8', '#10b981', '#ef4444', '#0f172a', '#ffffff'];
+    let brushColor = '#fbbf24';
+    let painting = false;
+    let currentTemplate = 0;
+
+    document.getElementById('paletteSwatches').innerHTML = PALETTE.map(c =>
+      `<button type="button" onclick="setBrushColor('${c}')" style="background:${c}" class="w-7 h-7 rounded-full border-2 border-white/60 cursor-pointer"></button>`
+    ).join('');
+    function setBrushColor(c) { brushColor = c; }
+
+    function loadColoringTemplate(idx) {
+      currentTemplate = idx;
+      colCtx.fillStyle = '#ffffff';
+      colCtx.fillRect(0, 0, colCanvas.width, colCanvas.height);
+      colCtx.strokeStyle = '#1e293b';
+      colCtx.lineWidth = 3;
+
+      if (idx === 0) {
+        // Boy, Girl & Star
+        colCtx.beginPath(); colCtx.arc(170, 175, 34, 0, Math.PI * 2); colCtx.stroke();
+        colCtx.beginPath(); colCtx.moveTo(140, 212); colCtx.lineTo(200, 212); colCtx.lineTo(212, 320); colCtx.lineTo(128, 320); colCtx.closePath(); colCtx.stroke();
+        colCtx.beginPath(); colCtx.arc(430, 175, 34, 0, Math.PI * 2); colCtx.stroke();
+        colCtx.beginPath(); colCtx.moveTo(402, 212); colCtx.lineTo(458, 212); colCtx.lineTo(476, 320); colCtx.lineTo(384, 320); colCtx.closePath(); colCtx.stroke();
+        drawOutlineStar(300, 115, 44);
+      } else if (idx === 1) {
+        // Cozy House & Star
+        colCtx.strokeRect(190, 195, 220, 135);
+        colCtx.beginPath(); colCtx.moveTo(170, 195); colCtx.lineTo(300, 110); colCtx.lineTo(430, 195); colCtx.closePath(); colCtx.stroke();
+        colCtx.strokeRect(275, 250, 50, 80);
+        drawOutlineStar(500, 85, 30);
+      } else {
+        // Starry Sky & 3 Stars
+        drawOutlineStar(150, 150, 42);
+        drawOutlineStar(300, 210, 55);
+        drawOutlineStar(465, 145, 40);
+      }
+    }
+
+    function drawOutlineStar(cx, cy, r) {
+      colCtx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const rad = i % 2 === 0 ? r : r * 0.45;
+        const x = cx + Math.cos(a) * rad;
+        const y = cy + Math.sin(a) * rad;
+        if (i === 0) colCtx.moveTo(x, y); else colCtx.lineTo(x, y);
+      }
+      colCtx.closePath();
+      colCtx.stroke();
+    }
+
+    function clearColoringCanvas() { loadColoringTemplate(currentTemplate); }
+
+    function stampStickerOnCanvas(mood) {
+      const cx = 110 + Math.random() * (colCanvas.width - 220);
+      const cy = 95 + Math.random() * (colCanvas.height - 190);
+      const r = 34;
+
+      colCtx.save();
+      colCtx.translate(cx, cy);
+      colCtx.shadowColor = 'rgba(251, 191, 36, 0.45)';
+      colCtx.shadowBlur = 14;
+
+      // Ngôi sao 5 cánh
+      colCtx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5 - Math.PI / 2;
+        const rad = i % 2 === 0 ? r : r * 0.48;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) colCtx.moveTo(px, py); else colCtx.lineTo(px, py);
+      }
+      colCtx.closePath();
+      const fillMap = {
+        happy: '#fbbf24',
+        laugh: '#f59e0b',
+        sad: '#93c5fd',
+        sulky: '#c4b5fd'
+      };
+      colCtx.fillStyle = fillMap[mood] || '#fbbf24';
+      colCtx.fill();
+      colCtx.shadowBlur = 0;
+      colCtx.strokeStyle = '#1e1b4b';
+      colCtx.lineWidth = 2.2;
+      colCtx.stroke();
+
+      // Má hồng
+      colCtx.fillStyle = 'rgba(251, 113, 133, 0.55)';
+      colCtx.beginPath();
+      colCtx.ellipse(-11, 5, 4.5, 2.6, 0, 0, Math.PI * 2);
+      colCtx.ellipse(11, 5, 4.5, 2.6, 0, 0, Math.PI * 2);
+      colCtx.fill();
+
+      // Mắt & miệng theo cảm xúc
+      colCtx.strokeStyle = '#1e1b4b';
+      colCtx.fillStyle = '#1e1b4b';
+      colCtx.lineWidth = 2.5;
+      colCtx.lineCap = 'round';
+      if (mood === 'laugh') {
+        colCtx.beginPath();
+        colCtx.moveTo(-13, 0); colCtx.lineTo(-9.5, -3.5); colCtx.lineTo(-6, 0);
+        colCtx.moveTo(6, 0); colCtx.lineTo(9.5, -3.5); colCtx.lineTo(13, 0);
+        colCtx.stroke();
+        colCtx.beginPath(); colCtx.arc(0, 5, 6.5, 0, Math.PI); colCtx.fillStyle = '#9f1239'; colCtx.fill();
+      } else if (mood === 'sad') {
+        colCtx.beginPath();
+        colCtx.arc(-9.5, -1, 4.2, 0.2, Math.PI - 0.2);
+        colCtx.stroke();
+        colCtx.beginPath();
+        colCtx.arc(9.5, -1, 4.2, 0.2, Math.PI - 0.2);
+        colCtx.stroke();
+        colCtx.beginPath(); colCtx.arc(0, 11, 5.5, Math.PI + 0.35, Math.PI * 2 - 0.35); colCtx.stroke();
+      } else if (mood === 'sulky') {
+        colCtx.beginPath(); colCtx.arc(-9.5, 0, 3.2, 0, Math.PI * 2); colCtx.arc(9.5, 0, 3.2, 0, Math.PI * 2); colCtx.fill();
+        colCtx.beginPath(); colCtx.arc(0, 10.5, 4.8, Math.PI + 0.4, Math.PI * 2 - 0.4); colCtx.stroke();
+      } else {
+        colCtx.beginPath();
+        colCtx.arc(-9.5, 0, 4.2, Math.PI + 0.2, Math.PI * 2 - 0.2);
+        colCtx.stroke();
+        colCtx.beginPath();
+        colCtx.arc(9.5, 0, 4.2, Math.PI + 0.2, Math.PI * 2 - 0.2);
+        colCtx.stroke();
+        colCtx.beginPath(); colCtx.arc(0, 4, 6.5, 0.2, Math.PI - 0.2); colCtx.stroke();
+      }
+      colCtx.restore();
+    }
+    function getCanvasPos(e) {
+      const rect = colCanvas.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return {
+        x: ((pt.clientX - rect.left) / rect.width) * colCanvas.width,
+        y: ((pt.clientY - rect.top) / rect.height) * colCanvas.height
+      };
+    }
+    colCanvas.addEventListener('pointerdown', (e) => { painting = true; const p = getCanvasPos(e); colCtx.beginPath(); colCtx.moveTo(p.x, p.y); });
+    colCanvas.addEventListener('pointermove', (e) => {
+      if (!painting) return;
+      const p = getCanvasPos(e);
+      colCtx.strokeStyle = brushColor;
+      colCtx.lineWidth = parseInt(document.getElementById('brushSize').value, 10);
+      colCtx.lineCap = 'round';
+      colCtx.lineTo(p.x, p.y);
+      colCtx.stroke();
+    });
+    window.addEventListener('pointerup', () => painting = false);
+    loadColoringTemplate(0);
+
+    function downloadColoringPNG() {
+      const a = document.createElement('a');
+      a.download = `cham-yeu-thuong-to-mau-${currentTemplate + 1}.png`;
+      a.href = colCanvas.toDataURL('image/png');
+      a.click();
+    }
+    function downloadTextGift(filename, text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /* -------------------------------------------------------------------
+     * 9. STORIES BOOK MODAL (LOCAL)
+     * ------------------------------------------------------------------- */
+    const STORIES = [
+      { id: 'b1', cat: 'Đồng cảm', title: 'Ngồi lại một chút thôi', body: 'Không phải nỗi buồn nào cũng cần lời giải đáp ngay lập tức. Một ánh đèn nhỏ và sự im lặng tôn trọng cũng đủ xoa dịu.' },
+      { id: 'b2', cat: 'Trưởng thành', title: 'Không cần hoàn hảo', body: 'Bạn không cần phải có một câu chuyện thật rực rỡ mới xứng đáng được lắng nghe.' },
+      { id: 'b3', cat: 'Tình bạn', title: 'Tin nhắn lúc chạng vạng', body: '“Hôm nay cậu ổn không?” – đôi khi chỉ cần một câu hỏi như vậy để nhớ rằng mình không đơn độc.' }
+    ];
+    let currentStoryId = null;
+    const storiesGridEl = document.getElementById('storiesGrid');
+    if (storiesGridEl) {
+      storiesGridEl.innerHTML = STORIES.map(s => `
+        <button type="button" onclick="openStory('${s.id}')" class="book-card glass-panel card-hover rounded-3xl p-6 text-left border-l-8 border-l-gold cursor-pointer">
+          <span class="text-[10px] font-extrabold uppercase text-gold">${s.cat}</span>
+          <h3 class="font-serif text-xl font-bold text-champagne mt-1">${s.title}</h3>
+          <p class="text-xs text-slate-300 mt-2 line-clamp-3">${s.body}</p>
+          <p class="text-[11px] text-electric mt-4 font-bold">Mở quyển sách →</p>
+        </button>
+      `).join('');
+    }
+
+    function openStory(id) {
+      const s = STORIES.find(x => x.id === id);
+      if (!s) return;
+      currentStoryId = id;
+      document.getElementById('storyModalCat').textContent = s.cat;
+      document.getElementById('storyModalTitle').textContent = s.title;
+      document.getElementById('storyModalContent').textContent = s.body;
+      document.getElementById('storyHeartCount').textContent = localStorage.getItem(`cham_heart_${id}`) || '0';
+      document.getElementById('storyModal').classList.remove('hidden');
+    }
+    function closeStoryModal() { document.getElementById('storyModal').classList.add('hidden'); }
+    function toggleStoryHeart() {
+      if (!currentStoryId) return;
+      const k = `cham_heart_${currentStoryId}`;
+      const v = parseInt(localStorage.getItem(k) || '0', 10) + 1;
+      localStorage.setItem(k, String(v));
+      document.getElementById('storyHeartCount').textContent = v;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>
