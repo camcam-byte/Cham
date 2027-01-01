@@ -1,291 +1,117 @@
-<!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHẠM YÊU THƯƠNG – The Journey of Light</title>
-  <meta name="description" content="Đôi khi, điều chúng ta cần chỉ là một người chịu lắng nghe. Dự án CHẠM YÊU THƯƠNG – Trường THPT Hùng Vương – D'Ran, Lâm Đồng." />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Rounded, friendly Vietnamese typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+<!-- PHẦN I: INTRO CHẠM YÊU THƯƠNG -->
+<section id="cinematicOverlay"
+  class="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden
+  bg-[#050a18] transition-opacity duration-700">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            midnight: '#050a18',
-            sapphire: '#0b1b3a',
-            electric: '#38bdf8',
-            royal: '#2e1065',
-            violetglow: '#7c3aed',
-            magenta: '#c026d3',
-            gold: '#fbbf24',
-            champagne: '#fde68a',
-            emeraldglow: '#10b981',
-            sunset: '#f97316',
-          },
-          fontFamily: {
-            sans: ['"Nunito"', 'system-ui', 'sans-serif'],
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-          },
-        }
-      }
-    };
-  </script>
+  <!-- Background ánh sáng -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute w-80 h-80 bg-sky-500/20 blur-[100px]
+      rounded-full top-10 left-10"></div>
+    <div class="absolute w-96 h-96 bg-purple-600/20 blur-[120px]
+      rounded-full bottom-0 right-0"></div>
+    <div class="absolute w-72 h-72 bg-amber-400/10 blur-[100px]
+      rounded-full top-1/2 left-1/2 -translate-x-1/2"></div>
+  </div>
 
-  <style>
-    :root {
-      --bg-midnight: #050a18;
-      --bg-sapphire: #0b1b3a;
-      --accent-gold: #fbbf24;
-      --accent-champagne: #fde68a;
-      --accent-electric: #38bdf8;
-      --accent-magenta: #c026d3;
-      --accent-emerald: #10b981;
-      --accent-sunset: #f97316;
-    }
+  <!-- Sao trang trí -->
+  <div class="absolute inset-0 pointer-events-none text-white/60">
+    <span class="absolute top-[15%] left-[12%] animate-pulse">✦</span>
+    <span class="absolute top-[25%] right-[18%] text-xl animate-pulse">✧</span>
+    <span class="absolute bottom-[25%] left-[20%] text-sm animate-pulse">✦</span>
+    <span class="absolute bottom-[15%] right-[15%] text-xl animate-pulse">✧</span>
+  </div>
 
-    * { box-sizing: border-box; }
+  <!-- Nút bỏ qua -->
+  <button onclick="skipCinematic()"
+    class="absolute top-6 right-6 z-20 px-5 py-2 rounded-full
+    border border-white/20 bg-white/10 text-white text-sm
+    hover:bg-white/20 transition">
+    Bỏ qua →
+  </button>
 
-    body {
-      background:
-        radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.16), transparent 36%),
-        radial-gradient(circle at 84% 18%, rgba(192, 38, 211, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
-        linear-gradient(180deg, #050a18 0%, #0b1b3a 48%, #050a18 100%);
-      color: #f8fafc;
-      font-family: 'Nunito', sans-serif;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
+  <!-- Nội dung Intro -->
+  <div class="relative z-10 max-w-3xl w-full px-6 text-center">
 
-    /* Reduced effects mode */
-    body.reduced-effects .anim-float,
-    body.reduced-effects .anim-spin-slow,
-    body.reduced-effects .anim-pulse {
-      animation: none !important;
-    }
-    body.reduced-effects .glass-panel,
-    body.reduced-effects .glass-nav {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background: rgba(11, 27, 58, 0.92) !important;
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #050a18; }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #7c3aed, #38bdf8, #fbbf24);
-      border-radius: 999px;
-    }
-
-    .glass-panel {
-      background: rgba(11, 27, 58, 0.62);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(253, 230, 138, 0.18);
-      box-shadow: 0 22px 54px rgba(5, 10, 24, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .glass-nav {
-      background: rgba(5, 10, 24, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(251, 191, 36, 0.22);
-    }
-
-    .glow-gold {
-      text-shadow: 0 0 18px rgba(251, 191, 36, 0.65), 0 0 42px rgba(192, 38, 211, 0.35);
-    }
-
-    .btn-magic {
-      background: linear-gradient(135deg, #fbbf24 0%, #f97316 48%, #c026d3 100%);
-      background-size: 200% 200%;
-      color: #050a18;
-      font-weight: 800;
-      box-shadow: 0 0 24px rgba(251, 191, 36, 0.42), 0 0 48px rgba(192, 38, 211, 0.24);
-      transition: all 0.3s ease;
-    }
-    .btn-magic:hover:not(:disabled) {
-      background-position: 100% 50%;
-      transform: translateY(-2px);
-      box-shadow: 0 0 34px rgba(251, 191, 36, 0.7), 0 0 60px rgba(56, 189, 248, 0.35);
-    }
-    .btn-magic:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-glass {
-      background: rgba(11, 27, 58, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      color: #e0f2fe;
-      transition: all 0.25s ease;
-    }
-    .btn-glass:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(251, 191, 36, 0.7);
-      transform: translateY(-1px);
-    }
-
-    .card-hover {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      border-color: rgba(251, 191, 36, 0.6);
-      box-shadow: 0 24px 52px rgba(5, 10, 24, 0.78), 0 0 28px rgba(124, 58, 237, 0.32);
-    }
-
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    body.reduced-effects .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes pulseSoft {
-      0%, 100% { opacity: 0.7; }
-      50% { opacity: 1; }
-    }
-
-    .anim-float { animation: floatSlow 5s ease-in-out infinite; }
-    .anim-spin-slow { animation: spinSlow 28s linear infinite; }
-    .anim-pulse { animation: pulseSoft 3s ease-in-out infinite; }
-
-    /* 3D Book flip accent */
-    .book-card:hover .book-spine {
-      box-shadow: 0 0 26px rgba(251, 191, 36, 0.55);
-    }
-
-    #ambientCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #cinematicOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: #050a18;
-      display: flex;
-      flex-direction: column;
-      transition: opacity 0.75s ease, visibility 0.75s ease;
-    }
-    #cinematicOverlay.hidden-cinematic {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-  </style>
-</head>
-<body class="selection:bg-gold/30 selection:text-champagne">
-
-  <!-- Ambient Starfield & Floating Petals Canvas -->
-  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-
-  <!-- ===================================================================== -->
-  <!-- PHẦN I: INTRO CINEMATIC (30 HOẠT CẢNH ANIME 3D FANTASY)            -->
-  <!-- ===================================================================== -->
-  <section id="cinematicOverlay" aria-label="Intro Cinematic 30 Hoạt Cảnh">
-    <!-- Top Bar -->
-    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 bg-gradient-to-b from-midnight/95 to-transparent">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold via-sunset to-magenta flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.65)]">
-          <svg class="w-5 h-5 text-midnight" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.7 6.3 6.8.6-5.2 4.5 1.6 6.6L12 16.5 6.1 20l1.6-6.6-5.2-4.5 6.8-.6L12 2z"/>
-          </svg>
-        </div>
-        <div>
-          <p class="text-xs sm:text-sm font-extrabold tracking-wider text-champagne uppercase">Chạm Yêu Thương</p>
-          <p id="cinemaActLabel" class="text-[11px] text-electric">Hồi I · Dòng sông của những điều chưa nói</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button id="cinemaAudioBtn" type="button" onclick="toggleAudio()" class="btn-glass px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-          <span class="audio-icon">🔇</span>
-          <span class="audio-label hidden sm:inline">Âm thanh: Tắt</span>
-        </button>
-        <button id="cinemaReduceBtn" type="button" onclick="toggleReducedEffects()" class="btn-glass px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer" title="Giảm hiệu ứng cho thiết bị yếu">
-          ⚡ Hiệu ứng: Đầy đủ
-        </button>
-        <button type="button" onclick="skipCinematic()" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-champagne border border-champagne/35 transition cursor-pointer">
-          Bỏ qua intro →
-        </button>
+    <div class="mb-7">
+      <div class="mx-auto w-16 h-16 rounded-full
+        bg-gradient-to-br from-amber-300 via-orange-400 to-purple-500
+        flex items-center justify-center
+        shadow-[0_0_35px_rgba(251,191,36,0.4)]">
+        <span class="text-3xl text-[#050a18]">✦</span>
       </div>
     </div>
 
-    <!-- Main 30-Scene Canvas -->
-    <div class="relative flex-1 w-full overflow-hidden">
-      <canvas id="cinematicCanvas" class="block w-full h-full"></canvas>
+    <p class="text-xs sm:text-sm uppercase tracking-[0.35em]
+      text-sky-300 font-bold mb-5">
+      THE JOURNEY OF LIGHT
+    </p>
 
-      <!-- Storyboard Caption Card -->
-      <div class="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-7 flex flex-col items-center justify-end px-4 sm:px-8 text-center">
-        <div class="max-w-3xl glass-panel rounded-3xl px-5 py-4 sm:px-8 sm:py-5 border border-gold/30">
-          <p id="cinemaSceneBadge" class="text-[11px] uppercase tracking-[0.22em] text-gold font-extrabold mb-1">Hoạt cảnh 1 / 30</p>
-          <h2 id="cinemaSceneTitle" class="font-serif text-xl sm:text-3xl font-bold text-champagne glow-gold mb-1.5">Dòng Sông Của Những Điều Chưa Nói</h2>
-          <p id="cinemaSceneSubtitle" class="text-sm sm:text-base text-slate-100 leading-relaxed"></p>
+    <h1 class="font-serif text-4xl sm:text-6xl font-bold
+      text-amber-200 mb-6"
+      style="text-shadow: 0 0 30px rgba(251,191,36,0.4)">
+      CHẠM YÊU THƯƠNG
+    </h1>
 
-          <div id="cinemaFinalCTA" class="hidden pointer-events-auto mt-5 flex justify-center">
-            <button type="button" onclick="skipCinematic()" class="btn-magic px-7 py-3.5 rounded-full text-sm sm:text-base cursor-pointer">
-              BẮT ĐẦU HÀNH TRÌNH CÙNG CHẠM YÊU THƯƠNG →
-            </button>
-          </div>
-        </div>
-      </div>
+    <div class="w-20 h-px bg-gradient-to-r from-transparent
+      via-amber-300 to-transparent mx-auto mb-7"></div>
+
+    <div id="introText" class="min-h-[150px]">
+
+      <h2 class="text-xl sm:text-2xl font-bold text-white mb-4">
+        Có những lúc, chúng ta chỉ cần một người lắng nghe...
+      </h2>
+
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Khi cảm xúc trở nên khó gọi tên, khi bạn gặp khó khăn
+        trong việc thấu hiểu bản thân hay định hướng tương lai,
+        bạn không nhất thiết phải bước đi một mình.
+      </p>
+
     </div>
 
-    <!-- Bottom Controls -->
-    <div class="relative z-20 px-4 py-3 sm:px-6 bg-midnight/95 border-t border-white/10">
-      <div class="max-w-5xl mx-auto mb-2.5 flex items-center gap-3">
-        <span id="cinemaCurrentNum" class="text-xs font-mono text-gold w-12">01/30</span>
-        <input id="cinemaScrubber" type="range" min="1" max="30" value="1" class="w-full accent-amber-400 cursor-pointer h-1.5 rounded-lg bg-slate-700" aria-label="Thanh tua 30 hoạt cảnh" />
-        <span class="text-xs font-mono text-slate-400">30</span>
-      </div>
+    <div class="mt-9">
+      <p class="text-sky-200 font-semibold text-lg mb-2">
+        Một không gian để sẻ chia, kết nối và trưởng thành.
+      </p>
 
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="goToScene(0)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi I</button>
-          <button type="button" onclick="goToScene(8)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi II</button>
-          <button type="button" onclick="goToScene(16)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi III</button>
-          <button type="button" onclick="goToScene(24)" class="act-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 hover:bg-gold/25 text-slate-200 cursor-pointer">Hồi IV</button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="prevScene()" class="btn-glass px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">← Trước</button>
-          <button id="cinemaPlayBtn" type="button" onclick="togglePlayPause()" class="btn-magic px-4 py-1.5 rounded-full text-xs font-extrabold cursor-pointer">⏸ Tạm dừng</button>
-          <button type="button" onclick="nextScene()" class="btn-glass px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer">Tiếp →</button>
-        </div>
-      </div>
+      <p class="text-slate-400 text-sm">
+        Lắng nghe cảm xúc · Khám phá bản thân · Lan tỏa yêu thương
+      </p>
     </div>
-  </section>
+
+    <!-- CTA -->
+    <button onclick="skipCinematic()"
+      class="mt-10 px-8 py-4 rounded-full font-extrabold
+      text-[#050a18] bg-gradient-to-r from-amber-300
+      via-orange-400 to-fuchsia-400
+      shadow-[0_0_30px_rgba(251,191,36,0.35)]
+      hover:scale-105 transition duration-300">
+      BẮT ĐẦU HÀNH TRÌNH →
+    </button>
+
+    <p class="mt-5 text-xs text-slate-500">
+      CHẠM YÊU THƯƠNG – Nơi những điều chưa nói được lắng nghe.
+    </p>
+
+  </div>
+</section>
+
+<script>
+  // Đóng Intro và mở website
+  function skipCinematic() {
+    const intro = document.getElementById('cinematicOverlay');
+
+    if (!intro) return;
+
+    intro.classList.add('hidden-cinematic');
+
+    setTimeout(() => {
+      intro.style.display = 'none';
+    }, 750);
+  }
+</script>
+
 
   <!-- ===================================================================== -->
   <!-- PHẦN II: TRANG CHỦ & CÁC KHU VỰC TƯƠNG TÁC                            -->
